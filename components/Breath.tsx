@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap, prefersReducedMotion } from "@/lib/motion";
-import { WaveIcon } from "@/components/Icons";
+import { Glyph } from "@/components/Glyphs";
 
 const IN = 4,
   HOLD = 2,
@@ -157,11 +157,16 @@ export default function Breath() {
   };
 
   return (
-    <section id="breathe" className="breath section" aria-labelledby="breath-title">
+    <section
+      id="breathe"
+      className="breath section"
+      aria-labelledby="breath-title"
+      style={{ ["--len" as string]: `${IN + HOLD + OUT}s` }}
+    >
       <div className="wrap breath__grid">
         <div className="breath__head">
           <h2 id="breath-title" className="h2">
-            Feel the breath.
+            Feel the breath
           </h2>
           <p className="breath__lede">A simple, guided breathing experience to help you reset, focus and move better.</p>
         </div>
@@ -194,16 +199,22 @@ export default function Breath() {
           <p className="sr-only" aria-live="polite">
             {running ? `${WORD[phase]}. Breath ${breath} of ${BREATHS}.` : phase === "done" ? "Nicely done." : ""}
           </p>
-          <ol className="breath__dots" aria-hidden="true">
+          {/* one ring per breath: it draws round as the breath goes, and stays orange once done */}
+          <ol className="breath__rings" aria-hidden="true">
             {Array.from({ length: BREATHS }, (_, k) => k + 1).map((n) => (
-              <li key={n} className={phase === "done" || n < breath ? "is-done" : n === breath && running ? "is-on" : ""} />
+              <li key={n} className={phase === "done" || n < breath ? "is-done" : n === breath && running ? "is-on" : ""}>
+                <svg viewBox="0 0 20 20" width={20} height={20}>
+                  <circle className="ring__track" cx="10" cy="10" r="8" />
+                  <circle className="ring__fill" cx="10" cy="10" r="8" pathLength={1} />
+                </svg>
+              </li>
             ))}
           </ol>
         </div>
 
         <div className="breath__side">
           <p className="breath__note">
-            <WaveIcon on={sound && running} />
+            <Glyph name="lungs" on={running} className="breath__lungs" />
             <span>
               A guided breath to center your movement. Four counts in, two to hold, six counts out.
             </span>
@@ -218,8 +229,8 @@ export default function Breath() {
                 {phase === "done" ? "Breathe again" : "Start breathing"}
               </button>
             )}
-            <button className="btn btn--ghost" aria-pressed={sound} onClick={toggleSound}>
-              <span className="switch" aria-hidden="true" />
+            <button className="btn btn--ghost g-host" aria-pressed={sound} onClick={toggleSound}>
+              <Glyph name="sound" on={sound} />
               Breath sound
             </button>
           </div>

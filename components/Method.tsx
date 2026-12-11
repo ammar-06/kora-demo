@@ -5,6 +5,9 @@ import { METHOD_STEPS } from "@/lib/content";
 import { Img } from "@/lib/img";
 import { getLenis } from "@/lib/motion";
 import { PlayIcon, useInView } from "@/components/Icons";
+import { Glyph, type GlyphName } from "@/components/Glyphs";
+
+const STEP_GLYPHS: GlyphName[] = ["sprout", "blocks", "climb"];
 
 type Step = (typeof METHOD_STEPS)[number];
 
@@ -31,7 +34,7 @@ export default function Method() {
       <div className="wrap method__grid">
         <div className="method__intro">
           <h2 id="method-title" className="h2">
-            A simple, progressive approach.
+            A simple, progressive approach
           </h2>
           <p className="method__text">
             A step-by-step method that teaches you how to use Kora.X with intention, from your first session to
@@ -42,7 +45,7 @@ export default function Method() {
         <ol ref={listRef} className={`mcards${inView ? " is-in" : ""}`}>
           {METHOD_STEPS.map((s, i) => (
             <li key={s.key} className="mcard" style={{ ["--i" as string]: i }}>
-              <button className="mcard__btn" onClick={() => setOpen(s)} aria-haspopup="dialog">
+              <button className="mcard__btn g-host" onClick={() => setOpen(s)} aria-haspopup="dialog">
                 <span className="sr-only">Play </span>
                 <span className="mcard__media">
                   <Img name={s.img} alt="" sizes="(min-width: 640px) 31vw, 80vw" />
@@ -51,7 +54,10 @@ export default function Method() {
                   </span>
                   <span className="mcard__badge">Step {i + 1}</span>
                 </span>
-                <span className="mcard__title">{s.title}</span>
+                <span className="mcard__title">
+                  <Glyph name={STEP_GLYPHS[i] ?? "sprout"} delay={0.3 + i * 0.18} />
+                  {s.title}
+                </span>
                 <span className="mcard__text">{s.text}</span>
               </button>
             </li>

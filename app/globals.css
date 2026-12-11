@@ -183,8 +183,7 @@ button {
   overflow: clip;
 }
 /* Every content section fills exactly one screen below the header, with its content centred
-   and the same space above and below, so a screen never shows the edge of the next section.
-   SectionSnap settles the page on one of them when scrolling stops. */
+   and the same space above and below. Scrolling is free: the page stays wherever it stops. */
 .intro,
 .tool,
 .paths,
@@ -396,24 +395,6 @@ button:hover > .ico-arrow {
   transform-origin: center;
 }
 
-/* five bars that move while the breath sound plays */
-.wave {
-  flex: none;
-  overflow: visible;
-}
-.wave line {
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scaleY(0.34);
-  transition: transform 0.3s var(--ease);
-}
-.wave.is-on line {
-  animation: bars 1.15s ease-in-out infinite;
-  animation-delay: calc(var(--i) * -0.19s);
-}
 
 /* ---------- header: the logo and a white pill of links, as in the partner design ---------- */
 /* no line under it: the navigation black runs down into the hero black, so the header and
@@ -501,26 +482,9 @@ button:hover > .ico-arrow {
     text-decoration: none;
     transition: color 0.25s;
   }
-  .hdr__pill a::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: 4px;
-    width: 18px;
-    height: 2px;
-    margin-left: -9px;
-    border-radius: 2px;
-    background: var(--brand-orange);
-    transform: scaleX(0);
-    transition: transform 0.35s var(--ease);
-  }
   .hdr__pill a:hover,
   .hdr__pill a[aria-current="true"] {
     color: var(--brand-orange-text);
-  }
-  .hdr__pill a:hover::after,
-  .hdr__pill a[aria-current="true"]::after {
-    transform: none;
   }
   .hdr__pill a:focus-visible {
     outline-color: var(--brand-orange-text);
@@ -621,7 +585,7 @@ button:hover > .ico-arrow {
 /* the film's frames fade to the page colour at every edge, so the box never shows */
 .hero__visual {
   position: absolute;
-  inset: 0 -10vw 62px -6vw;
+  inset: 0 -10vw 12px -6vw;
 }
 .hero__poster,
 .hero__canvas {
@@ -632,52 +596,6 @@ button:hover > .ico-arrow {
 }
 .hero__poster {
   object-fit: contain;
-}
-.hero__turn {
-  position: absolute;
-  z-index: 2;
-  bottom: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--text-muted-inverse);
-  font-size: 0.8rem;
-  font-weight: 600;
-  animation: fade 1s 1s both;
-}
-.hero__dial {
-  position: relative;
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-}
-.hero__dial svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transform: rotate(-90deg);
-}
-.hero__dial-track {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.14);
-  stroke-width: 2;
-}
-.hero__dial-prog {
-  fill: none;
-  stroke: var(--brand-orange);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-}
-.hero__deg {
-  position: relative;
-  color: #fff;
-  font-size: 0.68rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
 }
 .hero__inner {
   position: relative;
@@ -697,9 +615,6 @@ button:hover > .ico-arrow {
   text-transform: uppercase;
   text-wrap: balance;
   animation: rise 1s var(--ease) 0.15s both;
-}
-.hero__dot {
-  color: var(--brand-orange);
 }
 .hero__sub {
   margin-top: 12px;
@@ -771,12 +686,6 @@ button:hover > .ico-arrow {
   .hero__visual {
     inset: 11% -3% 5% 37%;
   }
-  .hero__turn {
-    bottom: 26px;
-    left: auto;
-    right: max(var(--pad), calc((100% - 1240px) / 2 + var(--pad)));
-    transform: none;
-  }
   .hero__inner {
     padding-bottom: 0;
   }
@@ -827,12 +736,8 @@ button:hover > .ico-arrow {
     font-size: 1rem;
   }
 }
-/* short phones (an iPhone SE with the browser bars showing): the dial drops its words,
-   and the words tighten */
+/* short phones (an iPhone SE with the browser bars showing): the words tighten */
 @media (max-height: 640px) and (max-aspect-ratio: 119/100) {
-  .hero__turn-label {
-    display: none;
-  }
   .hero__sub {
     margin-top: 8px;
   }
@@ -881,9 +786,6 @@ button:hover > .ico-arrow {
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
-  }
-  .hero__turn {
-    bottom: 14px;
   }
 }
 /* reduced motion: one still frame, no scroll scene */
@@ -953,15 +855,6 @@ button:hover > .ico-arrow {
   /* her front sole sits at 82.45% of the photo's height: move her down until it ends var(--over)
      below the foot of the section */
   translate: 0 calc(100cqh - var(--step) + var(--over) - (100cqh - var(--ih)) * var(--py) - var(--ih) * 0.8245);
-}
-.intro__floor {
-  position: absolute;
-  left: 0;
-  top: calc(100cqh + var(--over) + 22px);
-  width: 1px;
-  height: 1px;
-  visibility: hidden;
-  pointer-events: none;
 }
 .intro__grid {
   position: relative;
@@ -1043,11 +936,21 @@ button:hover > .ico-arrow {
     padding-top: var(--sec-y);
   }
   /* laptops: her shoes step about 100px past the foot of the section onto the exercises, and the
-     section stops that much short of the screen, so at rest she stands on the top of the exercises */
-  .intro {
+     section stops that much short of the screen, so lined up under the header she stands on the
+     top of the exercises */
+  .intro,
+  .stage {
     --over: clamp(64px, 7vw, 96px);
+  }
+  .intro {
     --step: calc(var(--over) + 16px);
     min-height: calc(var(--screen) - var(--step));
+  }
+  /* a link to the exercises lands just far enough in that her shoes and their shadow (about 22px
+     past the sole) sit behind the header, never a sliver of sole under it. The first movement
+     holds still there, so nothing in the scene changes. */
+  .stage {
+    scroll-margin-top: calc(-1 * max(var(--hdr), var(--over) + 22px));
   }
   .intro__frame {
     --px: 60%;
@@ -1142,14 +1045,11 @@ button:hover > .ico-arrow {
   gap: 10px;
   animation: fade 0.4s both;
 }
-.stage__cue::before {
-  content: "";
-  flex: none;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--brand-orange);
-  box-shadow: 0 0 0 5px rgba(251, 96, 19, 0.18);
+.stage__cue-glyph {
+  width: 18px;
+  height: 18px;
+  color: var(--brand-orange);
+  stroke-width: 2.6;
 }
 @media (min-width: 900px) {
   .stage__copy {
@@ -1309,8 +1209,7 @@ button:hover > .ico-arrow {
   color: var(--text-muted);
 }
 .tool__divider {
-  display: block;
-  height: 1px;
+  display: none;
   background: var(--border-light);
 }
 .feats {
@@ -1402,8 +1301,8 @@ button:hover > .ico-arrow {
     align-items: center;
   }
   .tool__divider {
+    display: block;
     width: 1px;
-    height: auto;
     align-self: stretch;
   }
 }
@@ -1725,22 +1624,38 @@ button:hover > .ico-arrow {
   font-weight: 500;
   color: var(--text-muted-inverse);
 }
-.breath__dots {
+.breath__rings {
   display: flex;
-  gap: 8px;
+  gap: 10px;
 }
-.breath__dots li {
-  width: 30px;
-  height: 4px;
-  border-radius: 4px;
-  background: var(--border-dark);
-  transition: background-color 0.4s;
+.breath__rings svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  overflow: visible;
+  transform: rotate(-90deg);
 }
-.breath__dots li.is-on {
-  background: var(--white);
+.ring__track,
+.ring__fill {
+  fill: none;
+  stroke-width: 2.4;
 }
-.breath__dots li.is-done {
-  background: var(--brand-orange);
+.ring__track {
+  stroke: var(--border-dark);
+}
+.ring__fill {
+  stroke: var(--brand-orange);
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.4s var(--ease);
+}
+.breath__rings li.is-on .ring__fill {
+  stroke: var(--white);
+  animation: draw var(--len, 12s) linear forwards;
+}
+.breath__rings li.is-done .ring__fill {
+  stroke-dashoffset: 0;
 }
 .breath__side {
   display: grid;
@@ -1757,7 +1672,9 @@ button:hover > .ico-arrow {
   line-height: 1.45;
   color: var(--text-muted-inverse);
 }
-.breath__note .wave {
+.breath__note .breath__lungs {
+  width: 30px;
+  height: 30px;
   color: var(--brand-orange);
 }
 .breath__controls {
@@ -1772,31 +1689,6 @@ button:hover > .ico-arrow {
     padding: 10px 16px;
     font-size: 0.98rem;
   }
-}
-.switch {
-  width: 34px;
-  height: 20px;
-  border-radius: 999px;
-  background: var(--text-muted);
-  position: relative;
-  transition: background-color 0.25s;
-}
-.switch::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--white);
-  transition: transform 0.25s var(--ease);
-}
-[aria-pressed="true"] > .switch {
-  background: var(--brand-orange);
-}
-[aria-pressed="true"] > .switch::after {
-  transform: translateX(14px);
 }
 /* the band from laptops: words on the left, the ring in the middle, the controls on the right */
 @media (min-width: 900px) {
@@ -2147,8 +2039,9 @@ button:hover > .ico-arrow {
 .loop__field:has([aria-invalid="true"]) {
   border-color: var(--brand-orange-text);
 }
-.loop__field .ico-mail {
-  flex: none;
+.loop__field .glyph {
+  width: 20px;
+  height: 20px;
   color: var(--brand-orange-text);
 }
 .loop__field input {
@@ -2464,10 +2357,9 @@ button:hover > .ico-arrow {
 }
 .ftr__base {
   margin-top: 40px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border-dark);
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 6px 24px;
   font-size: 0.8rem;
@@ -2757,6 +2649,306 @@ button:hover > .ico-arrow {
   animation-duration: 16s;
 }
 
+/* ---------- drawings: small line drawings that draw in once, then move only when touched ---------- */
+.glyph {
+  flex: none;
+  overflow: visible;
+}
+.glyph * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.glyph.is-in .draw {
+  animation: draw 0.9s var(--ease) forwards;
+  animation-delay: calc(var(--d, 0s) + var(--i, 0) * 0.14s);
+}
+.glyph .pop {
+  opacity: 0;
+  transform: scale(0.4);
+}
+.glyph.is-in .pop {
+  animation: glyph-pop 0.5s var(--ease) forwards;
+  animation-delay: calc(var(--d, 0s) + 0.45s + var(--i, 0) * 0.14s);
+}
+/* what moves when the card, button or row around a drawing is hovered or focused */
+.glyph .m-lift,
+.glyph .m-pulse,
+.glyph .m-beat,
+.glyph .m-spin,
+.glyph .m-step,
+.glyph .m-leaf-l,
+.glyph .m-leaf-r,
+.glyph .m-flag,
+.glyph .m-swing,
+.glyph .m-ping,
+.glyph .m-bob {
+  transition: transform 0.5s var(--ease), opacity 0.3s;
+}
+.glyph .m-spin {
+  transition-duration: 0.9s;
+}
+.glyph .m-step {
+  transition-delay: calc(var(--i, 0) * 0.14s);
+}
+.glyph .m-bob--late {
+  transition-delay: 0.1s;
+}
+.glyph .m-leaf-l {
+  transform-origin: 100% 100%;
+}
+.glyph .m-leaf-r {
+  transform-origin: 0% 100%;
+}
+.glyph .m-flag {
+  transform-origin: 0% 50%;
+}
+.glyph .m-swing {
+  transform-origin: 50% 0%;
+}
+.glyph .m-ping {
+  opacity: 0.55;
+}
+@media (hover: hover) {
+  .g-host:hover .m-lift {
+    transform: translateY(-1.6px);
+  }
+  .g-host:hover .m-pulse {
+    transform: scale(1.25);
+  }
+  .g-host:hover .m-beat {
+    transform: scale(1.08);
+  }
+  .g-host:hover .m-spin {
+    transform: rotate(360deg);
+  }
+  .g-host:hover .m-step {
+    transform: translateY(-1.6px);
+  }
+  .g-host:hover .m-leaf-l {
+    transform: rotate(-12deg);
+  }
+  .g-host:hover .m-leaf-r {
+    transform: rotate(12deg);
+  }
+  .g-host:hover .m-flag {
+    transform: scaleX(1.25) skewY(-8deg);
+  }
+  .g-host:hover .m-swing {
+    transform: rotate(18deg);
+  }
+  .g-host:hover .m-ping {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  .g-host:hover .m-bob {
+    transform: translateY(-1.4px);
+  }
+}
+.g-host:focus-visible .m-lift {
+  transform: translateY(-1.6px);
+}
+/* lungs: they fill and empty with the guide, four counts in, two held, six out */
+.glyph--lungs .g-lungs {
+  transform-origin: 50% 0%;
+}
+.glyph--lungs.is-on .g-lungs {
+  animation: glyph-lungs var(--len, 12s) ease-in-out infinite;
+}
+/* the speaker: waves when the sound is on, a cross when it is off */
+.glyph--sound .g-w,
+.glyph--sound .g-x {
+  transition: opacity 0.3s, transform 0.4s var(--ease);
+}
+.glyph--sound .g-w {
+  opacity: 0;
+  transform: scale(0.6);
+  transform-origin: 0% 50%;
+}
+.glyph--sound .g-x {
+  opacity: 0.8;
+}
+.glyph--sound.is-on .g-w {
+  opacity: 1;
+  transform: none;
+  animation: glyph-wave 1.6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.2s);
+}
+.glyph--sound.is-on .g-x {
+  opacity: 0;
+}
+/* the loop: once drawn, it dims and a light travels round it */
+.glyph--loop .g-trace {
+  opacity: 0;
+  stroke-width: 2.6;
+  stroke-dasharray: 0.16 0.84;
+}
+.glyph--loop.is-in .g-loop {
+  animation:
+    draw 1.2s var(--ease) forwards,
+    glyph-dim 0.6s ease 1.2s forwards;
+}
+.glyph--loop.is-in .g-trace {
+  animation:
+    fade 0.6s ease 1.2s forwards,
+    glyph-trace 4.8s linear 1.2s infinite;
+}
+/* the envelope opens its flap while you type */
+.glyph--mail .g-flap {
+  transform-origin: 50% 0%;
+  transition: transform 0.4s var(--ease);
+}
+.loop__field:focus-within .glyph--mail .g-flap {
+  transform: scaleY(-0.7);
+}
+/* the cue arrow nudges forward once it is drawn */
+.glyph--cue.is-in {
+  animation: nudge 0.9s var(--ease) 0.6s 1;
+}
+
+/* on the life-stage cards: a dark glass disc in the top corner */
+.pcard__glyph {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  left: 8px;
+  width: clamp(30px, 2.4vw + 18px, 40px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(7, 7, 7, 0.45);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--white);
+  transition: background-color 0.3s, color 0.3s;
+}
+.pcard__glyph .glyph {
+  width: 58%;
+  height: 58%;
+}
+@media (hover: hover) {
+  .pcard__link:hover .pcard__glyph {
+    background: var(--brand-orange);
+    color: var(--text-primary);
+  }
+}
+.pcard__link:focus-visible .pcard__glyph {
+  background: var(--brand-orange);
+  color: var(--text-primary);
+}
+/* beside each Method step's name */
+.mcard__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mcard__title .glyph {
+  width: 22px;
+  height: 22px;
+  color: var(--brand-orange);
+}
+/* who Kora.X is for in the community band */
+.community__who {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 10px 22px;
+  font-weight: 600;
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.08rem);
+}
+.community__who li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.community__who .glyph {
+  width: 26px;
+  height: 26px;
+  color: var(--brand-orange);
+}
+.community__who + .community__text {
+  margin-top: 14px;
+}
+@media (min-width: 760px) {
+  .community__who {
+    grid-template-columns: repeat(4, max-content);
+  }
+}
+/* the loop beside "Stay in the loop" */
+.loop__title {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+.loop__glyph {
+  width: 1.15em;
+  height: 1.15em;
+  color: var(--brand-orange);
+  stroke-width: 2;
+}
+/* back to top, in the footer's small print */
+.ftr__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-right: -6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: color 0.2s;
+}
+.ftr__top .glyph {
+  width: 26px;
+  height: 26px;
+  color: var(--brand-orange);
+}
+.ftr__top:hover {
+  color: var(--brand-orange);
+}
+@keyframes glyph-pop {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes glyph-lungs {
+  0%,
+  100% {
+    transform: scale(0.9);
+  }
+  33%,
+  50% {
+    transform: scale(1.06);
+  }
+}
+@keyframes glyph-wave {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes glyph-dim {
+  to {
+    opacity: 0.28;
+  }
+}
+@keyframes glyph-trace {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glyph--loop .g-trace {
+    display: none;
+  }
+}
+
 /* ---------- motion ---------- */
 @keyframes rise {
   from {
@@ -2839,15 +3031,6 @@ button:hover > .ico-arrow {
   }
   50% {
     transform: translateX(5px);
-  }
-}
-@keyframes bars {
-  0%,
-  100% {
-    transform: scaleY(0.34);
-  }
-  50% {
-    transform: scaleY(1);
   }
 }
 @keyframes vwave {

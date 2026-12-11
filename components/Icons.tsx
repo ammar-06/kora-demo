@@ -27,7 +27,6 @@ export function useInView<T extends Element>(rootMargin = "0px 0px -12% 0px") {
   return [ref, inView] as const;
 }
 
-
 const svg = {
   xmlns: "http://www.w3.org/2000/svg",
   fill: "none",
@@ -134,30 +133,10 @@ export function PlayLine() {
   );
 }
 
-export function MailIcon() {
-  return (
-    <svg {...svg} className="ico-mail" viewBox="0 0 24 24" width={20} height={20} strokeWidth={1.9}>
-      <rect x="3" y="5" width="18" height="14" rx="2.5" />
-      <path d="m4 7.5 8 6 8-6" />
-    </svg>
-  );
-}
-
 export function CheckIcon({ className = "ico-check" }: { className?: string }) {
   return (
     <svg {...svg} className={className} viewBox="0 0 24 24" width={20} height={20} strokeWidth={2.6}>
       <path className="draw" pathLength={1} d="M5 12.5 9.5 17 19 7.5" />
-    </svg>
-  );
-}
-
-/** Five bars that move with the breath sound when it is on. */
-export function WaveIcon({ on }: { on: boolean }) {
-  return (
-    <svg className={`wave${on ? " is-on" : ""}`} viewBox="0 0 24 24" width={22} height={22} aria-hidden="true" focusable="false">
-      {[3, 7.5, 12, 16.5, 21].map((x, i) => (
-        <line key={x} x1={x} y1="6" x2={x} y2="18" style={{ ["--i" as string]: i }} />
-      ))}
     </svg>
   );
 }

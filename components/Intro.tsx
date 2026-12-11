@@ -20,13 +20,11 @@ export default function Intro() {
             sizes="(min-width: 900px) 104vw, 225vw"
           />
         </div>
-        {/* where her shoe shadow ends: SectionSnap keeps the exercises' resting point clear of it */}
-        <span className="intro__floor" aria-hidden="true" />
       </div>
       <div className="wrap intro__grid">
         <div className="intro__copy">
           <h2 id="intro-title" className="h2">
-            A new way to move well.
+            A new way to move well
           </h2>
           <p className="intro__text">Kora.X brings the spine, core and breath together through simple, effective movement.</p>
           <a className="intro__play" href="#see-it">

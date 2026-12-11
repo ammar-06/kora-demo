@@ -1,5 +1,6 @@
 import { FOOTER_COLS, SOCIAL } from "@/lib/content";
 import { SocialIcon } from "@/components/Icons";
+import BackToTop from "@/components/BackToTop";
 
 /** The partner design's footer: the logo and line, four columns of links, and Meg's social profiles. */
 export default function Footer() {
@@ -10,7 +11,7 @@ export default function Footer() {
           <div className="ftr__brand">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="ftr__logo" src="/brand/logo-light.webp" width={400} height={116} alt="Kora.X" loading="lazy" />
-            <p className="ftr__tag">Movement. Spine. Core. Breath.</p>
+            <p className="ftr__tag">Movement for spine, core and breath</p>
           </div>
           <span className="ftr__div" aria-hidden="true" />
           <nav className="ftr__cols" aria-label="Footer">
@@ -43,6 +44,7 @@ export default function Footer() {
         <div className="ftr__base">
           <p>&copy; 2026 Change With Meg LLC. Kora.X&trade; is patent pending.</p>
           <p>Preview build. Not the live site.</p>
+          <BackToTop />
         </div>
       </div>
     </footer>

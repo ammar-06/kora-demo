@@ -29,7 +29,7 @@ Every push to `main` deploys to the live site on Vercel. Use a branch if you wan
 - `app/page.tsx`: the order of the sections on the home page
 - `components/`: one file per section (Hero, Intro, Stage, Tool, Paths, Breath, Method, Community, JoinList, Footer)
 - `components/Stage.tsx`: the exercise section, drawn frame by frame on a canvas as you scroll
-- `components/SectionSnap.tsx`: settles scrolling so each screen shows one section
+- `components/FooterFit.tsx`: lets "Stay in the loop" and the footer share the last screen
 - `app/globals.css`: all styles. Colours come from the tokens at the top of the file.
 - `KoraX_Brand_Colors.md`: the brand colours. Use only these.
 - `lib/content.ts`: the words on the site

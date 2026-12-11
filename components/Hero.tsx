@@ -10,7 +10,6 @@ import { Arrow } from "@/components/Icons";
 const T = assets.towel as { count: number; m: number[]; d: number[] };
 const ASPECT = T.d[0] / T.d[1];
 const TURN = 0.9; // share of the hero's scroll spent turning; the rest holds the last pose
-const RING = 2 * Math.PI * 20; // length of the progress ring (r = 20)
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const frameUrl = (tier: "m" | "d", i: number) => `/seq/towel/${tier}/${String(i).padStart(3, "0")}.webp`;
@@ -28,8 +27,6 @@ export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const ringRef = useRef<SVGCircleElement>(null);
-  const degRef = useRef<HTMLSpanElement>(null);
 
   useGSAP(
     () => {
@@ -85,8 +82,7 @@ export default function Hero() {
       };
 
       let target = 0,
-        cur = 0,
-        lastDeg = -1;
+        cur = 0;
       const tick = () => {
         const diff = target - cur;
         if (Math.abs(diff) > 0.0002) {
@@ -98,14 +94,7 @@ export default function Hero() {
         }
         if (!dirty) return;
         dirty = false;
-        const k = clamp(cur / TURN);
-        draw(Math.round(k * (n - 1)));
-        const deg = Math.round(k * 360);
-        if (deg !== lastDeg) {
-          lastDeg = deg;
-          if (ringRef.current) ringRef.current.style.strokeDashoffset = String(RING * (1 - k));
-          if (degRef.current) degRef.current.textContent = `${deg}°`;
-        }
+        draw(Math.round(clamp(cur / TURN) * (n - 1)));
       };
 
       // frames load in passes, a coarse turn first, then filled in
@@ -196,35 +185,14 @@ export default function Hero() {
             />
             {!still && <canvas ref={canvasRef} className="hero__canvas" />}
           </div>
-          {!still && (
-            <div className="hero__turn" aria-hidden="true">
-              <span className="hero__dial">
-                <svg viewBox="0 0 48 48" width={48} height={48}>
-                  <circle className="hero__dial-track" cx="24" cy="24" r="20" />
-                  <circle
-                    ref={ringRef}
-                    className="hero__dial-prog"
-                    cx="24"
-                    cy="24"
-                    r="20"
-                    style={{ strokeDasharray: RING, strokeDashoffset: RING }}
-                  />
-                </svg>
-                <span ref={degRef} className="hero__deg">
-                  0&deg;
-                </span>
-              </span>
-              <span className="hero__turn-label">Scroll to turn</span>
-            </div>
-          )}
         </div>
 
         <div className="wrap hero__inner">
           <div className="hero__copy">
             <h1 id="hero-title" className="hero__title">
-              Movement starts here<span className="hero__dot">.</span>
+              Movement starts here
             </h1>
-            <p className="hero__sub">Spine. Core. Breath.</p>
+            <p className="hero__sub">Spine, core and breath</p>
             <a className="btn btn--cta hero__cta" href="#get-it">
               Join the interest list
               <Arrow />

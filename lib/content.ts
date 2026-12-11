@@ -152,25 +152,25 @@ export const MOVES = [
   {
     key: "squat",
     word: "Squat",
-    line: "Steady all the way down.",
+    line: "Steady all the way down",
     cues: ["Stand tall, hands on the handles.", "Breathe in and sit back.", "Breathe out and drive up.", "Tall again, ribs down."],
   },
   {
     key: "lunge",
     word: "Lunge",
-    line: "Strong through every step.",
+    line: "Strong through every step",
     cues: ["Start low, bar out at shoulder height.", "Breathe out and rise through the front foot.", "Breathe in and lower with control.", "Bar steady the whole way."],
   },
   {
     key: "hinge",
     word: "Hinge",
-    line: "Lift like you mean it.",
+    line: "Lift like you mean it",
     cues: ["Start low, hips back.", "Breathe out and stand through your heels.", "Breathe in and hinge back down.", "Bar stays close to the legs."],
   },
   {
     key: "reach",
     word: "Reach",
-    line: "Long, open, switched on.",
+    line: "Long, open, switched on",
     cues: ["Long stance, arms reaching forward.", "Breathe in and step in tall.", "Breathe out and step back long.", "Spine long the whole way."],
   },
 ] as const;

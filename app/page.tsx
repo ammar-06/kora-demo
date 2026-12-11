@@ -7,7 +7,7 @@ import Breath from "@/components/Breath";
 import Method from "@/components/Method";
 import Community from "@/components/Community";
 import JoinList from "@/components/JoinList";
-import SectionSnap from "@/components/SectionSnap";
+import FooterFit from "@/components/FooterFit";
 
 // The partner design's order: the tool, a new way to move, the movements, meet it, who it is for,
 // breathe, the method, bring it to your community, stay in the loop.
@@ -23,7 +23,7 @@ export default function Home() {
       <Method />
       <Community />
       <JoinList />
-      <SectionSnap />
+      <FooterFit />
     </>
   );
 }

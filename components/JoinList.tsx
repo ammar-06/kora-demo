@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Arrow, CheckIcon, MailIcon } from "@/components/Icons";
+import { Arrow, CheckIcon } from "@/components/Icons";
+import { Glyph } from "@/components/Glyphs";
 import { setPartnerMode, usePartnerMode } from "@/lib/store";
 
 /** "Stay in the loop", after the partner design: one email field and one button. */
@@ -27,7 +28,8 @@ export default function JoinList() {
     <section id="get-it" className="loop section" aria-labelledby="loop-title">
       <div className="wrap loop__grid">
         <h2 id="loop-title" className="loop__title">
-          Stay in the loop.
+          <Glyph name="loop" className="loop__glyph" />
+          Stay in the loop
         </h2>
         <p className="loop__text">
           {partner
@@ -49,7 +51,7 @@ export default function JoinList() {
               Email address
             </label>
             <span className="loop__field">
-              <MailIcon />
+              <Glyph name="mail" />
               <input
                 ref={inputRef}
                 id="f-email"

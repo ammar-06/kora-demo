@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import assets from "@/lib/assets.json";
 import { MOVES } from "@/lib/content";
+import { Glyph } from "@/components/Glyphs";
 import { ScrollTrigger, useGSAP, gsap, prefersReducedMotion, isLiteNetwork, isFastNetwork } from "@/lib/motion";
 
 type SeqInfo = { count: number; m: number[]; d: number[] };
@@ -401,6 +402,7 @@ export default function Stage() {
             </p>
           </div>
           <p className="stage__cue" aria-live="polite" key={m.key + cue}>
+            <Glyph name="cue" className="stage__cue-glyph" />
             {m.cues[cue]}
           </p>
           <nav className="kbar" aria-label="Movements">
