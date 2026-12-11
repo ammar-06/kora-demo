@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Library and Quiz are parked, not part of the build
+    "parked/**",
   ]),
 ]);
 

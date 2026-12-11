@@ -1,0 +1,9 @@
+# raw material that is not part of the site
+Kora.X_tool_rotating_360_degrees_c14d3ddf_1080p.mp4
+image.png
+# rebuilt on Vercel
+node_modules
+.next
+out
+*.tsbuildinfo
+.env*
