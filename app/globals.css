@@ -416,15 +416,13 @@ button:hover > .ico-arrow {
 }
 
 /* ---------- header: the logo and a white pill of links, as in the partner design ---------- */
+/* no line under it: the navigation black runs down into the hero black, so the header and
+   every dark section below it read as one surface */
 .hdr {
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  background: var(--nav-bg);
-  transition: box-shadow 0.35s;
-}
-.hdr.is-scrolled {
-  box-shadow: 0 1px 0 var(--border-dark);
+  background: linear-gradient(180deg, var(--nav-bg), var(--hero-bg));
 }
 .hdr__bar {
   max-width: 1240px;
@@ -1335,8 +1333,8 @@ button:hover > .ico-arrow {
   min-height: 160px;
   margin-top: 28px;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 20%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 20%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 20%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 20%, #000 78%, transparent 100%);
 }
 .tool__media img {
   position: absolute;
@@ -2009,7 +2007,10 @@ button:hover > .ico-arrow {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(7, 7, 7, 0.25) 0%, rgba(7, 7, 7, 0.62) 46%, rgba(7, 7, 7, 0.9) 100%);
+  background:
+    linear-gradient(180deg, var(--hero-bg), rgba(7, 7, 7, 0) var(--sec-y)),
+    linear-gradient(0deg, var(--hero-bg), rgba(7, 7, 7, 0) var(--sec-y)),
+    linear-gradient(180deg, rgba(7, 7, 7, 0.25) 0%, rgba(7, 7, 7, 0.62) 46%, rgba(7, 7, 7, 0.9) 100%);
 }
 .community__inner {
   padding-block: var(--sec-y);
@@ -2037,7 +2038,10 @@ button:hover > .ico-arrow {
     object-position: 22% 28%;
   }
   .community__media::after {
-    background: linear-gradient(90deg, rgba(7, 7, 7, 0.9) 0%, rgba(7, 7, 7, 0.72) 36%, rgba(7, 7, 7, 0.28) 66%, rgba(7, 7, 7, 0.12) 100%);
+    background:
+      linear-gradient(180deg, var(--hero-bg), rgba(7, 7, 7, 0) var(--sec-y)),
+      linear-gradient(0deg, var(--hero-bg), rgba(7, 7, 7, 0) var(--sec-y)),
+      linear-gradient(90deg, rgba(7, 7, 7, 0.9) 0%, rgba(7, 7, 7, 0.72) 36%, rgba(7, 7, 7, 0.28) 66%, rgba(7, 7, 7, 0.12) 100%);
   }
   .community__title {
     font-size: clamp(2.2rem, 1.2rem + 2.6vw, 3.6rem);
@@ -2254,6 +2258,91 @@ button:hover > .ico-arrow {
   }
   .mcard {
     width: min(60vw, 360px);
+  }
+}
+
+/* ---------- blends: no hard edge where two sections meet ---------- */
+/* A short fade carries one section's colour into the next. Each fade sits on the side that keeps
+   a screen clean when the page comes to rest: a light section that follows a dark one starts in
+   that dark, which melts into the dark header; a light section above a dark one fades out at its foot. */
+.intro::before,
+.tool::before,
+.method::before,
+.loop::before,
+.intro::after,
+.paths::after,
+.method::after,
+.loop::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  height: var(--sec-y);
+  pointer-events: none;
+}
+.intro::before,
+.tool::before,
+.method::before,
+.loop::before {
+  top: 0;
+}
+.intro::after,
+.paths::after,
+.method::after,
+.loop::after {
+  bottom: 0;
+}
+/* The fade is eased, not straight, so black into white never leaves a muddy grey band.
+   --c is the colour it fades from, --dir which edge it starts at. */
+.intro::before,
+.tool::before,
+.method::before,
+.loop::before,
+.intro::after,
+.paths::after,
+.method::after,
+.loop::after {
+  --c: 7 7 7;
+  --dir: 180deg;
+  background: linear-gradient(
+    var(--dir),
+    rgb(var(--c) / 1) 0%,
+    rgb(var(--c) / 0.74) 19%,
+    rgb(var(--c) / 0.54) 34%,
+    rgb(var(--c) / 0.38) 47%,
+    rgb(var(--c) / 0.28) 56%,
+    rgb(var(--c) / 0.19) 65%,
+    rgb(var(--c) / 0.13) 73%,
+    rgb(var(--c) / 0.075) 80%,
+    rgb(var(--c) / 0.04) 86%,
+    rgb(var(--c) / 0.02) 91%,
+    rgb(var(--c) / 0.008) 95%,
+    rgb(var(--c) / 0) 100%
+  );
+}
+.intro::after,
+.paths::after,
+.method::after,
+.loop::after {
+  --dir: 0deg;
+}
+/* the exercise studio's colour at its top and foot */
+.intro::after {
+  --c: 200 208 214;
+}
+.tool::before {
+  --c: 205 213 218;
+}
+/* into the footer */
+.loop::after {
+  --c: 20 18 15;
+}
+/* with reduced motion the exercises are a dark list of stills, so blend into and out of that */
+@media (prefers-reduced-motion: reduce) {
+  .intro::after,
+  .tool::before {
+    --c: 7 7 7;
   }
 }
 
