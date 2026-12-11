@@ -2,7 +2,7 @@
 
 A cinematic one-page demo for Kora.X, built with Next.js as a static site.
 
-Live: <https://kora-demo-eight.vercel.app>
+Live: <https://korax-demo-kappa.vercel.app>
 
 ## Run it locally
 
