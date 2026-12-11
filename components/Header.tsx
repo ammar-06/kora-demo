@@ -4,6 +4,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NAV } from "@/lib/content";
 import { getLenis } from "@/lib/motion";
+import { NavIcon, Roll, type NavIconName } from "@/components/Glyphs";
+
+// the icon beside each link, by the section it points to
+const NAV_ICON: Record<string, NavIconName> = { tool: "tool", method: "method", path: "people", "get-it": "join" };
 
 /**
  * The partner design's navbar: the logo on the left, a white pill of links on the right.
@@ -103,7 +107,8 @@ export default function Header() {
               const id = n.href.split("#")[1];
               return (
                 <a key={n.href} href={href(n.href)} aria-current={active === id ? "true" : undefined}>
-                  {n.label}
+                  <NavIcon name={NAV_ICON[id] ?? "tool"} />
+                  <Roll text={n.label} />
                 </a>
               );
             })}
@@ -131,6 +136,7 @@ export default function Header() {
               className={i === NAV.length - 1 ? "menu__cta" : undefined}
               style={{ ["--i" as string]: i }}
             >
+              <NavIcon name={NAV_ICON[n.href.split("#")[1]] ?? "tool"} />
               {n.label}
             </a>
           ))}

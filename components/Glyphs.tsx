@@ -243,3 +243,76 @@ export function Glyph({
     </svg>
   );
 }
+
+/* ---------- the navbar: an icon that opens beside each link, and letters that roll ---------- */
+
+export type NavIconName = "tool" | "method" | "people" | "join";
+
+const NAV_PARTS: Record<NavIconName, ReactNode> = {
+  // the tool: its bar tilts and its two bands slide in
+  tool: (
+    <g className="n-bar">
+      <rect x={2.5} y={9.25} width={19} height={5.5} rx={2.75} />
+      <path className="n-band" d="M8.2 9.6v4.8" style={at(0)} />
+      <path className="n-band" d="M15.8 9.6v4.8" style={at(1)} />
+    </g>
+  ),
+  // the method: three steps rise, one after another
+  method: (
+    <>
+      <path className="n-ly" d="M5 19.5V15" style={at(0)} />
+      <path className="n-ly" d="M12 19.5v-9" style={at(1)} />
+      <path className="n-ly" d="M19 19.5v-14" style={at(2)} />
+    </>
+  ),
+  // who it is for: a person draws in and nods
+  people: (
+    <>
+      <circle className="n-head" cx={12} cy={8} r={3.6} />
+      <path className="n-body" pathLength={1} d="M5 20.5a7 7 0 0 1 14 0" />
+    </>
+  ),
+  // join the list: the list gains a plus
+  join: (
+    <>
+      <path d="M4 6.5h11M4 11.5h11M4 16.5h6" />
+      <path className="n-plus" d="M17.5 13.5v7M14 17h7" />
+    </>
+  ),
+};
+
+export function NavIcon({ name }: { name: NavIconName }) {
+  return (
+    <svg
+      className={`nico nico--${name}`}
+      viewBox="0 0 24 24"
+      width={18}
+      height={18}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {NAV_PARTS[name]}
+    </svg>
+  );
+}
+
+/** A label whose letters roll up one after another to show an orange copy. Screen readers get the plain words. */
+export function Roll({ text }: { text: string }) {
+  return (
+    <>
+      <span className="roll" aria-hidden="true">
+        {[...text].map((ch, i) => (
+          <span key={i} className="roll__l" style={at(i)}>
+            {ch}
+          </span>
+        ))}
+      </span>
+      <span className="sr-only">{text}</span>
+    </>
+  );
+}
