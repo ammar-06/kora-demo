@@ -900,25 +900,68 @@ button:hover > .ico-arrow {
 /* ---------- a new way to move well: Meg's lunge beside one plain promise, after the partner design ---------- */
 /* phones: the photo takes whatever height the words leave free */
 .intro {
+  /* --over: how far her front shoe ends past the foot of the photo. On phones the words sit under
+     the photo, so she steps out of the photo onto the white just above the heading.
+     --step: how much of the exercises shows under this section at rest, for her shoes to stand on. */
+  --over: -26px;
+  --step: 0px;
   justify-content: flex-start;
   padding-top: 0;
+  /* Meg steps out of this section, so it sits above the exercises and never clips her */
+  z-index: 2;
+  overflow: visible;
 }
-.intro__media {
+/* The empty studio and Meg are two layers drawn the same way (object-fit: cover), so she stays
+   exactly where she was in the photo. --py is the photo's vertical position as a number. */
+.intro__frame {
+  --px: 57%;
+  --py: 0.55;
   position: relative;
   flex: 1 1 0;
   min-height: 200px;
   width: 100%;
+  container-type: size;
+}
+.intro__media {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent);
   mask-image: linear-gradient(180deg, #000 72%, transparent);
 }
-.intro__media img {
+.intro__media img,
+.intro__figure img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 57% 55%;
+  object-position: var(--px) calc(var(--py) * 100%);
+}
+/* her layer reaches down over the strip of the exercises too, so she keeps her full size */
+.intro__figure {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(100cqh + var(--step));
+  z-index: 2;
+  pointer-events: none;
+  container-type: size;
+}
+.intro__figure img {
+  /* the photo's height on screen, as cover draws it */
+  --ih: max(100cqh, 100cqw / 1.8);
+  /* her front sole sits at 82.45% of the photo's height: move her down until it ends var(--over)
+     below the foot of the section */
+  translate: 0 calc(100cqh - var(--step) + var(--over) - (100cqh - var(--ih)) * var(--py) - var(--ih) * 0.8245);
+}
+.intro__floor {
+  position: absolute;
+  left: 0;
+  top: calc(100cqh + var(--over) + 22px);
+  width: 1px;
+  height: 1px;
+  visibility: hidden;
+  pointer-events: none;
 }
 .intro__grid {
   position: relative;
@@ -999,16 +1042,24 @@ button:hover > .ico-arrow {
     justify-content: center;
     padding-top: var(--sec-y);
   }
-  .intro__media {
+  /* laptops: her shoes step about 100px past the foot of the section onto the exercises, and the
+     section stops that much short of the screen, so at rest she stands on the top of the exercises */
+  .intro {
+    --over: clamp(64px, 7vw, 96px);
+    --step: calc(var(--over) + 16px);
+    min-height: calc(var(--screen) - var(--step));
+  }
+  .intro__frame {
+    --px: 60%;
+    --py: 0.58;
     position: absolute;
     inset: 0 auto 0 0;
     width: 62%;
     min-height: 0;
+  }
+  .intro__media {
     -webkit-mask-image: linear-gradient(90deg, #000 68%, transparent);
     mask-image: linear-gradient(90deg, #000 68%, transparent);
-  }
-  .intro__media img {
-    object-position: 60% 58%;
   }
   .intro__copy {
     margin-left: auto;
@@ -2192,7 +2243,7 @@ button:hover > .ico-arrow {
   :root {
     --sec-y: 22px;
   }
-  .intro__media {
+  .intro__frame {
     min-height: 120px;
   }
   .intro .h2 {

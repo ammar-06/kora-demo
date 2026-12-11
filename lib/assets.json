@@ -197,6 +197,20 @@
     1600
    ]
   },
+  "intro-studio": {
+   "ratio": 1.8,
+   "w": [
+    900,
+    1600
+   ]
+  },
+  "intro-figure": {
+   "ratio": 1.799,
+   "w": [
+    1200,
+    2400
+   ]
+  },
   "community": {
    "ratio": 1.5784,
    "w": [

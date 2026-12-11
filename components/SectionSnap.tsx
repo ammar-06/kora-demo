@@ -26,6 +26,8 @@ export default function SectionSnap() {
     if (prefersReducedMotion()) return () => ro.disconnect();
 
     const header = () => parseFloat(getComputedStyle(root).getPropertyValue("--hdr")) || 0;
+    // the foot of Meg's shoe shadow, which on laptops reaches past "A new way to move well" into the exercises
+    const floor = document.querySelector<HTMLElement>(".intro__floor");
 
     /** Where the page may rest: one point per screen-sized section, a span for taller ones. */
     const ranges = (): Range[] => {
@@ -37,7 +39,13 @@ export default function SectionSnap() {
         const top = el.getBoundingClientRect().top + window.scrollY;
         const bottom = i === blocks.length - 1 ? root.scrollHeight : top + el.offsetHeight;
         // the hero and the exercises fill the whole screen, behind the header
-        const start = Math.max(0, el.matches(".hero, .stage") ? top : top - hdr);
+        let start = Math.max(0, el.matches(".hero, .stage") ? top : top - hdr);
+        // rest the exercises just far enough in that her shoes sit behind the header, never a sliver
+        // of sole under it (the first movement holds still there, so nothing in the scene changes)
+        if (floor && el.matches(".stage")) {
+          const reach = floor.getBoundingClientRect().top + window.scrollY - top;
+          if (reach > hdr) start += Math.ceil(reach - hdr);
+        }
         const end = Math.min(max, Math.max(start, bottom - H));
         return [Math.round(start), Math.round(end)] as Range;
       });
