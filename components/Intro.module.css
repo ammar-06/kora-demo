@@ -1,0 +1,58 @@
+.section.section {
+  position: relative;
+  z-index: 3;
+  display: block;
+  padding: 0;
+  min-height: 180svh;
+  overflow: visible;
+  border-radius: clamp(28px, 4vw, 64px) clamp(28px, 4vw, 64px) 0 0;
+  background: var(--white);
+  color: var(--text-primary);
+}
+.section.section::before, .section.section::after { display: none; }
+.panel {
+  position: sticky;
+  top: var(--hdr);
+  min-height: calc(100svh - var(--hdr));
+  max-width: 1600px;
+  margin-inline: auto;
+  padding: clamp(40px, 4.8vw, 76px);
+  padding-block: clamp(32px, 4.5svh, 48px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 3.6vw, 64px);
+  align-items: center;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.copy { max-width: 640px; }
+.eyebrow { margin-bottom: 28px; color: var(--brand-orange-text); font-size: 13px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+.statement { font-family: var(--head); font-size: clamp(34px, 3.5vw, 58px); font-weight: 550; letter-spacing: -.045em; line-height: 1.14; text-wrap: pretty; }
+.statement [data-word] { transition: none !important; }
+.final { color: var(--brand-orange-text); }
+.link { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; margin-top: 32px; font-size: 15px; font-weight: 600; text-decoration: none; }
+.link svg { width: 36px; height: 36px; }
+.figure { position: relative; width: min(100%, calc((100svh - var(--hdr) - clamp(64px, 9svh, 96px) - 32px) * .75)); max-width: 620px; aspect-ratio: 420 / 560; overflow: hidden; justify-self: center; margin-bottom: 24px; }
+/* Crop only the original cutout's transparent margins, not Meg or the tool.
+   Source coordinates: x450..870, y40..600 of the 1200 × 667 image.
+   Extra transparent clearance under both shoes stays inside the viewport. */
+.figure img { position: absolute; width: 285.715%; max-width: none; height: auto; left: -107.143%; top: -7.143%; }
+@media (max-width: 699px) {
+  .section.section { min-height: 0; }
+  .panel { position: relative; top: auto; grid-template-columns: 1fr; min-height: 0; padding: 64px 24px 44px; gap: 36px; }
+  .statement { font-size: clamp(30px, 8.2vw, 43px); line-height: 1.16; }
+  .eyebrow { margin-bottom: 20px; }
+  .figure { max-width: 400px; width: min(100%, 81vw); }
+  .link { margin-top: 24px; }
+}
+@media (min-width: 700px) and (max-height: 650px) {
+  .panel { padding-block: 40px; }
+  .figure { max-height: calc(100svh - var(--hdr) - 112px); width: auto; height: calc(100svh - var(--hdr) - 112px); }
+  .statement { font-size: clamp(28px, 3.4vw, 42px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section.section { min-height: 0; }
+  .panel { position: relative; top: auto; }
+  .statement [data-word] { color: var(--text-primary) !important; }
+  .final [data-word] { color: var(--brand-orange-text) !important; }
+}

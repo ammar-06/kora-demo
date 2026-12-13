@@ -1,0 +1,32 @@
+.section.section { position: relative; z-index: 4; display: block; min-height: 0; padding: 0; background: var(--white); color: var(--text-primary); overflow: clip; }
+.section.section::before, .section.section::after { display: none; }
+.surface { position: relative; padding: 12px clamp(16px,2vw,32px) 12px; background: var(--white); border-radius: clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0; min-height: calc(100svh - var(--hdr)); }
+.title { max-width: none; margin: 0 auto 12px; overflow: clip; font-family: var(--head); font-size: clamp(44px,min(4.65vw,7.5svh),88px); font-weight: 800; line-height: .94; letter-spacing: -.065em; text-align: center; text-transform: uppercase; }
+.title span { display: block; padding-bottom: .05em; white-space: nowrap; }
+.title span:first-child { color: var(--brand-orange); text-align: right; }
+.title span:last-child { text-align: left; }
+.editorial { max-width: none; margin: 0 auto 12px; display: grid; grid-template-columns: 1fr 2.2fr; gap: 40px; align-items: start; }
+.eyebrow { padding-top: 4px; font-size: 12px; font-weight: 650; line-height: 1.4; letter-spacing: .05em; text-transform: uppercase; color: var(--brand-orange-text); }
+.editorial h3 { font-size: clamp(20px,1.55vw,26px); font-weight: 600; line-height: 1.2; letter-spacing: -.035em; }
+.editorial div p { max-width: 680px; margin-top: 8px; font-size: 15px; line-height: 1.45; color: var(--text-muted); }
+.panels { max-width: none; margin: auto; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.panel { min-width: 0; }
+.panel[data-foundation="Breath"] .media img { object-position: center 62%; }
+.media { width: 100%; aspect-ratio: 3 / 4; max-height: max(420px,calc(100svh - 390px)); overflow: hidden; background: var(--white); border-radius: 14px; }
+.media img { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+.photoButton { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: var(--white); cursor: pointer; touch-action: manipulation; }
+.photoButton > img { transform: scale(var(--liquid-scale,1)); }
+.source { display: none; }
+.liquid { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.photoButton:focus-visible { outline: 4px solid var(--brand-orange-text); outline-offset: -5px; }
+.panel figcaption { position: relative; padding: 12px 40px 0 0; }
+.panel h3 { font-family: var(--head); font-size: clamp(26px,2.25vw,34px); line-height: 1.1; font-weight: 750; letter-spacing: -.035em; }
+.panel figcaption p { margin-top: 6px; color: var(--brand-orange-text); font-size: 13px; font-weight: 550; line-height: 1.4; letter-spacing: .025em; text-transform: uppercase; }
+.arrow { position: absolute; right: 0; top: 13px; display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--border-light); border-radius: 50%; font-size: 20px; color: var(--text-primary); pointer-events: none; }
+/* Only a roomy desktop uses native sticky containment. No pin spacers. */
+@media (min-width: 1000px) and (min-height: 800px) and (prefers-reduced-motion: no-preference) { .section.section { min-height: calc(100svh + 200px); } .surface { position: sticky; top: var(--hdr); } }
+@media (min-width: 700px) and (max-width: 999px) { .panels { max-width: 800px; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px 16px; } .panel:last-child { grid-column: 1 / -1; width: calc(50% - 8px); justify-self: center; } .title { font-size: 6.9vw; } .editorial { gap: 24px; } }
+@media (max-width: 699px) { .surface { padding: 40px 24px 48px; } .title { font-size: clamp(27px,7vw,48px); margin-bottom: 28px; } .editorial { grid-template-columns: 1fr; gap: 12px; margin-bottom: 28px; } .editorial h3 { font-size: 23px; } .editorial div p { font-size: 15px; } .panels { grid-template-columns: 1fr; gap: 32px; max-width: 440px; } .panel h3 { font-size: 28px; } .panel figcaption p { font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .section.section { min-height: 0; } .surface { position: relative; top: auto; } .title span, .editorial > *, .editorial h3, .editorial p, .panel { transform: none !important; opacity: 1 !important; } .photoButton > img { transform: none; } }
+
+@media (max-width: 999px), (max-height: 799px) { .media { max-height: none; } }

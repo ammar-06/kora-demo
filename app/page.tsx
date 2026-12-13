@@ -2,6 +2,7 @@ import Hero from "@/components/Hero";
 import Intro from "@/components/Intro";
 import Stage from "@/components/Stage";
 import Tool from "@/components/Tool";
+import ProductDiscovery from "@/components/ProductDiscovery";
 import Paths from "@/components/Paths";
 import Breath from "@/components/Breath";
 import Method from "@/components/Method";
@@ -9,17 +10,18 @@ import Community from "@/components/Community";
 import JoinList from "@/components/JoinList";
 import FooterFit from "@/components/FooterFit";
 
-// The partner design's order: the tool, a new way to move, the movements, meet it, who it is for,
-// breathe, the method, bring it to your community, stay in the loop.
+// Approved sequence: hero, product introduction, foundations, audience journey,
+// breath, then the retained movement demonstration and the remaining content.
 export default function Home() {
   return (
     <>
       <Hero />
       <Intro />
-      <Stage />
       <Tool />
+      <ProductDiscovery />
       <Paths />
       <Breath />
+      <Stage />
       <Method />
       <Community />
       <JoinList />

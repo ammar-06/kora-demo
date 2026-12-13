@@ -1,15 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Inter_Tight, Montserrat, Onest } from "next/font/google";
+import { Onest } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-// Montserrat sets the headings, as in the partner design. Inter Tight is only used in the
-// movement section further down, so it is not preloaded.
-const head = Montserrat({ subsets: ["latin"], variable: "--font-head", display: "swap" });
-const display = Inter_Tight({ subsets: ["latin"], variable: "--font-display", display: "swap", preload: false });
+// One existing family throughout: Onest matches the approved post-hero's plain,
+// rounded sans-serif character without introducing another font download.
 const body = Onest({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
@@ -28,7 +26,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${head.variable} ${display.variable} ${body.variable}`}>
+    <html lang="en" className={body.variable}>
       <body>
         <a className="skip" href="#main">
           Skip to content

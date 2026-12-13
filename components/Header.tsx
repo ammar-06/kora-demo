@@ -4,16 +4,14 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NAV } from "@/lib/content";
 import { getLenis } from "@/lib/motion";
-import { NavIcon, Roll, type NavIconName } from "@/components/Glyphs";
+import { NavIcon, type NavIconName } from "@/components/Glyphs";
+import PaintLink from "./PaintLink";
+import styles from "./Header.module.css";
 
 // the icon beside each link, by the section it points to
 const NAV_ICON: Record<string, NavIconName> = { tool: "tool", method: "method", path: "people", "get-it": "join" };
 
-/**
- * The partner design's navbar: the logo on the left, a white pill of links on the right.
- * It stays on screen the whole time, marks the section you are in, and gains a dark
- * backdrop once you scroll so the logo stays readable over the light sections.
- */
+/** Independently floating controls keep the space between them transparent. */
 export default function Header() {
   const home = usePathname() === "/";
   const [open, setOpen] = useState(false);
@@ -74,7 +72,9 @@ export default function Header() {
       lenis?.stop();
       document.documentElement.classList.add("no-scroll");
       menuRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
-      const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key === "Escape") { setOpen(false); toggleRef.current?.focus(); }
+      };
       // the menu only exists on narrow screens; close it if the screen turns wide
       const wide = window.matchMedia("(min-width: 760px)");
       const onWide = () => wide.matches && setOpen(false);
@@ -96,20 +96,24 @@ export default function Header() {
 
   return (
     <>
-      <header className={`hdr${scrolled || open ? " is-scrolled" : ""}`}>
-        <div className="hdr__bar">
-          <a href={home ? "#top" : "/"} className="hdr__logo" aria-label="Kora.X home">
+      <header className={`hdr ${styles.header}${scrolled || open ? " is-scrolled" : ""}`}>
+        <div className={`hdr__bar ${styles.bar}`}>
+          <PaintLink href={home ? "#top" : "/"} tone="logo" className={`hdr__logo ${styles.logo}`} aria-label="Kora.X home"
+            contrastChildren={
+              // Real dark artwork keeps the lettering readable over orange.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src="/brand/logo-dark.webp" width={400} height={116} alt="" />
+            }>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/logo-light.webp" width={400} height={116} alt="Kora.X" />
-          </a>
-          <nav className="hdr__pill" aria-label="Main">
+            <img src="/brand/logo-light.webp" width={400} height={116} alt="" />
+          </PaintLink>
+          <nav className={`hdr__pill ${styles.navigation}`} aria-label="Main">
             {NAV.map((n) => {
               const id = n.href.split("#")[1];
               return (
-                <a key={n.href} href={href(n.href)} aria-current={active === id ? "true" : undefined}>
-                  <NavIcon name={NAV_ICON[id] ?? "tool"} />
-                  <Roll text={n.label} />
-                </a>
+                <PaintLink key={n.href} href={href(n.href)} tone={id === "get-it" ? "orange" : "neutral"} aria-current={active === id ? "true" : undefined}>
+                  {n.label}
+                </PaintLink>
               );
             })}
           </nav>

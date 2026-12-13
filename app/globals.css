@@ -29,9 +29,11 @@
   /* the wall in Meg's studio footage, used only behind that footage */
   --studio: #dce2e5;
 
-  --head: var(--font-head), "Montserrat", system-ui, sans-serif;
-  --display: var(--font-display), "Inter Tight", system-ui, sans-serif;
-  --body: var(--font-body), "Onest", system-ui, sans-serif;
+  --font-head: var(--font-body);
+  --font-display: var(--font-body);
+  --head: var(--font-body), "Onest", Arial, Helvetica, sans-serif;
+  --display: var(--font-body), "Onest", Arial, Helvetica, sans-serif;
+  --body: var(--font-body), "Onest", Arial, Helvetica, sans-serif;
 
   --s-1: clamp(0.86rem, 0.84rem + 0.1vw, 0.92rem);
   --s0: clamp(1rem, 0.97rem + 0.15vw, 1.08rem);
@@ -1112,7 +1114,7 @@ button:hover > .ico-arrow {
 .stage__scene {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 90% 78% at 50% 54%, #e9edf0 0%, var(--studio) 48%, #b9c3cb 100%);
+  background: var(--white);
   color: var(--text-primary);
   transform-origin: 50% 60%;
 }
@@ -1291,7 +1293,7 @@ button:hover > .ico-arrow {
   height: 300px;
   object-fit: contain;
   border-radius: var(--arch);
-  background: radial-gradient(ellipse at 50% 45%, #eaeef0, var(--studio) 70%);
+  background: var(--white);
 }
 .stills__item h3 {
   margin-top: 16px;
@@ -2119,10 +2121,10 @@ button:hover > .ico-arrow {
   }
 }
 
-/* ---------- stay in the loop: the interest list on the warm neutral ---------- */
+/* ---------- stay in the loop: the interest list on white ---------- */
 .loop {
   min-height: max(0px, calc(var(--screen) - var(--ftr-h, 0px)));
-  background: var(--surface-warm);
+  background: var(--white);
   color: var(--text-primary);
 }
 .loop__grid {
@@ -2409,6 +2411,11 @@ button:hover > .ico-arrow {
 /* into the footer */
 .loop::after {
   --c: 20 18 15;
+}
+/* The white movement scene now joins the light Method without a black seam.
+   Keep the fade for its dark reduced-motion stills fallback. */
+.stage:not(.stage--still) + .method::before {
+  display: none;
 }
 /* with reduced motion the exercises are a dark list of stills, so blend into and out of that */
 @media (prefers-reduced-motion: reduce) {

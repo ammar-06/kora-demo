@@ -1,0 +1,20 @@
+.section { position: relative; isolation: isolate; padding: clamp(88px, 10vw, 152px) clamp(20px, 5vw, 80px) clamp(80px, 8vw, 128px); background: var(--white); color: var(--text-primary); text-align: center; }
+.composition { position: relative; width: min(100%, 1160px); margin: auto; padding-block: 28px; }
+.title { color: var(--brand-orange); font-family: var(--head); font-size: clamp(48px, 7.8vw, 118px); font-weight: 800; letter-spacing: -.075em; line-height: .92; text-transform: uppercase; }
+.title span { display: block; }
+.sticker { position: absolute; display: inline-block; padding: 13px 24px; border-radius: 999px; background: var(--text-primary); color: var(--white); font-size: clamp(14px, 1.5vw, 21px); font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.first { top: 0; left: 14%; rotate: -7deg; }
+.second { bottom: 0; right: 12%; rotate: 6deg; }
+.text { max-width: 470px; margin: 38px auto 26px; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.5; letter-spacing: -.02em; }
+.cta.cta { font-size: 15px; }
+.arrow { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--brand-orange); color: var(--text-primary); font-size: 26px; line-height: 1; box-shadow: inset 0 0 0 1px #11111126; }
+.note { max-width: 360px; margin: 18px auto 0; color: var(--text-muted); font-size: 12px; line-height: 1.5; }
+@media (max-width: 699px) {
+  .section { padding-block: 76px; }
+  .composition { padding-block: 32px; }
+  .title { font-size: clamp(35px, 8.9vw, 62px); letter-spacing: -.065em; line-height: .97; }
+  .sticker { padding: 9px 15px; font-size: 12px; }
+  .first { left: 3%; top: -2px; }
+  .second { right: 2%; bottom: -2px; }
+  .text { max-width: 330px; margin-top: 32px; }
+}
