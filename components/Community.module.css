@@ -1,13 +1,13 @@
 @font-face { font-family: "Kora Notes"; src: url("/fonts/caveat-latin-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 .section.section { --community-dark: #171513; --community-muted: #A26550; position: relative; display: block; padding: 0 0 32px; min-height: 0; background: var(--white); color: var(--community-dark); overflow: clip; }
 .section.section::before, .section.section::after { display: none; }
-.ribbon { position: relative; padding-top: 18px; }
-.ribbonSvg { display: block; width: 100%; max-width: none; height: calc(clamp(60px,11.5vw,220px) + clamp(80px,8.5vw,150px)); overflow: hidden; }
+.ribbon { position: relative; padding-top: 12px; }
+.ribbonSvg { display: block; width: 100%; max-width: none; height: calc(clamp(56px,12vw,220px) + clamp(75.52px,8.024vw,141.6px)); overflow: hidden; }
 .pause { position: absolute; right: clamp(20px,3vw,48px); bottom: -4px; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #CF947D; border-radius: 50%; background: var(--white); color: #171513; }
 .pause:disabled { cursor: default; }
 .pause:focus-visible, .paragraph:focus-visible { outline: 3px solid var(--brand-orange-text); outline-offset: 6px; }
-.reading { position: relative; margin-top: 24px; }
-.content { position: relative; padding: 32px clamp(24px,4vw,64px) 48px; text-align: center; }
+.reading { position: relative; margin-top: 8px; }
+.content { position: relative; padding: 16px clamp(24px,4vw,64px) 32px; text-align: center; }
 .label { display: flex; align-items: center; justify-content: center; gap: 9px; margin-bottom: 24px; font-size: 12px; line-height: 1.5; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
 .label > span { width: 6px; height: 6px; border-radius: 50%; background: var(--brand-orange); }
 .paragraph { max-width: 1100px; margin: 0 auto; font-family: var(--head); font-size: clamp(60px,min(4.45vw,7.2svh),76px); font-weight: 750; letter-spacing: -.055em; line-height: 1.26; text-wrap: pretty; }
@@ -22,13 +22,13 @@
 .cta { margin-top: 32px; min-height: 52px; }
 .cta svg { transition: transform .25s ease; } .cta:hover svg { transform: translateX(3px); }
 .paragraph:focus-visible [data-community-word] { color: #171513 !important; }
-@media (min-width: 700px) and (min-height: 800px) and (prefers-reduced-motion: no-preference) { .reading { min-height: 170svh; } .content { position: sticky; top: calc(var(--hdr) + 8px); min-height: calc(100svh - var(--hdr) - 8px); display: flex; flex-direction: column; align-items: center; justify-content: center; } }
+@media (min-width: 1100px) and (min-height: 800px) and (prefers-reduced-motion: no-preference) { .reading { min-height: 150svh; } .content { position: sticky; top: calc(var(--hdr) + 8px); min-height: calc(100svh - var(--hdr) - 8px); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; } }
 @media (min-width: 700px) and (max-width: 1099px) { .paragraph { font-size: clamp(36px,5.4vw,54px); max-width: 780px; } .note { font-size: 23px; } }
-@media (max-width: 699px) { .section.section { padding-bottom: 16px; } .reading { margin-top: 20px; } .content { padding: 24px 22px 32px; } .label { font-size: 10px; margin-bottom: 20px; } .paragraph { font-size: clamp(26px,7.7vw,36px); line-height: 1.34; letter-spacing: -.045em; } .noted { padding-top: 32px; } .note { bottom: calc(100% - 28px); height: 27px; font-size: 22px; padding: 0; } .noteBody { padding-inline: 10px; } .noteArrow { height: 18px; } .cta { margin-top: 28px; } }
-@media (prefers-reduced-motion: reduce), (prefers-contrast: more) { .reading { min-height: 0; } .content { position: relative; top: auto; } .section [data-community-word] { color: #171513 !important; } .section [data-note-entrance], .section [data-community-cta] { opacity: 1 !important; transform: none !important; } .section [data-note-arrow], .section [data-community-underline] { stroke-dashoffset: 0 !important; } }
+@media (max-width: 699px) { .section.section { padding-bottom: 16px; } .reading { margin-top: 8px; } .content { padding: 16px 22px 32px; } .label { font-size: 10px; margin-bottom: 20px; } .paragraph { font-size: clamp(26px,7.7vw,36px); line-height: 1.34; letter-spacing: -.045em; } .noted { padding-top: 32px; } .note { bottom: calc(100% - 28px); height: 27px; font-size: 22px; padding: 0; } .noteBody { padding-inline: 10px; } .noteArrow { height: 18px; } .cta { margin-top: 28px; } }
+@media (prefers-reduced-motion: reduce), (prefers-contrast: more) { .reading { min-height: 0; } .content { position: relative; top: auto; } .section [data-community-word] { color: #171513 !important; } .section [data-note-entrance], .section [data-community-form] { opacity: 1 !important; transform: none !important; } .section [data-note-arrow], .section [data-community-underline] { stroke-dashoffset: 0 !important; } }
 .cta:focus-visible { opacity: 1 !important; transform: none !important; }
 /* The old photographic community used black edge fades. Clear only the two
-   adjoining edges now that this composition has a continuous warm surface. */
+   adjoining edges now that this composition has a continuous white surface. */
 :global(.method):has(+ .section)::after, .section + :global(.loop)::before { display: none; }
 .pause { visibility: hidden; }
 .section[data-marquee-running] .pause { visibility: visible; }

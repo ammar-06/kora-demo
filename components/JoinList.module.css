@@ -1,0 +1,20 @@
+.registration { position: relative; width: min(100%,1100px); margin: 0 auto; padding: 0 clamp(22px,4vw,48px) 64px; color: var(--text-primary); scroll-margin-top: calc(var(--hdr) + 24px); }
+.invitation { margin: 0 auto 22px; text-align: center; color: var(--text-muted); font-size: clamp(18px,1.7vw,25px); line-height: 1.4; letter-spacing: -.02em; }
+.form { width: 100%; }
+.fields { min-width: 0; border: 0; padding: 0; margin: 0; }
+.interests { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 28px; row-gap: 0; margin-bottom: 20px; }
+.interests label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-size: 15px; font-weight: 600; color: var(--text-muted); }
+.interests input { appearance: none; position: relative; width: 22px; height: 22px; margin: 0; flex: none; border: 1.5px solid var(--text-muted); border-radius: 5px; background: white; color-scheme: light; }
+.interests input:checked { background: var(--brand-orange); border-color: #111; }
+.interests input:checked::after { content: ""; position: absolute; top: 3px; left: 7px; width: 6px; height: 11px; border: solid #111; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.interests input:focus-visible, .email:focus-visible { outline: 3px solid var(--brand-orange-text); outline-offset: 4px; }
+.row { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: 16px; }
+.email { width: 100%; min-width: 0; height: 64px; border: 1.5px solid #b4b4b4; border-radius: 999px; padding: 16px 26px; background: #fff; color: #111; font: inherit; font-size: 17px; line-height: 1.2; }
+.email::placeholder { color: var(--text-muted); opacity: 1; }
+.privacy, .feedback, .error { margin: 18px 0 0; text-align: center; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+.error { color: var(--brand-orange-text); font-weight: 600; }
+.feedback { color: #111; }
+.registration:focus-within, .registration:target, .registration[data-direct] { opacity: 1 !important; transform: none !important; }
+@media (max-width: 699px) { .registration { padding: 0 24px 40px; } .interests { gap: 0 18px; } .interests label { font-size: 13px; } .row { gap: 12px; } .email { height: 56px; padding-inline: 20px; font-size: 15px; } }
+@media (max-width: 599px) { .row { grid-template-columns: minmax(0,1fr); justify-items: center; } .interests { flex-direction: column; align-items: flex-start; width: fit-content; margin-inline: auto; } }
+@media (prefers-reduced-motion: reduce), (prefers-contrast: more) { .registration { opacity: 1 !important; transform: none !important; } }

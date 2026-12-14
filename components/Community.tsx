@@ -2,8 +2,7 @@
 
 import { Fragment, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { gsap, useGSAP } from "@/lib/motion";
-import { setPartnerMode } from "@/lib/store";
-import { Arrow } from "@/components/Icons";
+import JoinList from "./JoinList";
 import { circularRibbon, COMMUNITY_COPY, COMMUNITY_CYCLE, COMMUNITY_NOTES, COMMUNITY_UNDERLINES } from "@/lib/community";
 import styles from "./Community.module.css";
 
@@ -80,7 +79,7 @@ export default function Community() {
     };
     const observer = new ResizeObserver(placeNotes); observer.observe(paragraph); document.fonts.ready.then(placeNotes);
     const media = gsap.matchMedia();
-    media.add({ normal: "(prefers-reduced-motion: no-preference)", sticky: "(min-width: 700px) and (min-height: 800px)" }, context => {
+    media.add({ normal: "(prefers-reduced-motion: no-preference)", sticky: "(min-width: 1100px) and (min-height: 800px)" }, context => {
       if (!context.conditions!.normal) return;
       const inks = Array.from(section.querySelectorAll<HTMLElement>("[data-community-word]"));
       const colors = getComputedStyle(section);
@@ -88,7 +87,7 @@ export default function Community() {
       gsap.set(inks, { color: muted });
       const notes = section.querySelectorAll("[data-note-entrance]"), arrows = section.querySelectorAll("[data-note-arrow], [data-community-underline]");
       gsap.set(notes, { opacity: 0, y: 10 }); gsap.set(arrows, { strokeDasharray: 1, strokeDashoffset: 1 });
-      gsap.set(section.querySelector("[data-community-cta]"), { opacity: 0, y: 16 });
+      gsap.set(section.querySelector("[data-community-form]"), { opacity: 0, y: 16 });
       const reading = section.querySelector<HTMLElement>("[data-community-reading]")!;
       const state = { p: 0 };
       const timeline = gsap.timeline({ scrollTrigger: {
@@ -107,7 +106,7 @@ export default function Community() {
         const underline = ink.parentElement!.querySelector("[data-community-underline]");
         if (underline) timeline.to(underline, { strokeDashoffset: 0, duration: .06, ease: "none" }, done);
       });
-      timeline.to(section.querySelector("[data-community-cta]"), { opacity: 1, y: 0, duration: .05, ease: "power1.out" }, .95);
+      timeline.to(section.querySelector("[data-community-form]"), { opacity: 1, y: 0, duration: .05, ease: "power1.out" }, .95);
       timeline.scrollTrigger?.refresh(); timeline.progress(timeline.scrollTrigger?.progress || 0);
       return () => { timeline.scrollTrigger?.getTween()?.kill(); timeline.revert(); };
     });
@@ -116,7 +115,7 @@ export default function Community() {
 
   return <section ref={ref} id="partner" className={`section ${styles.section}`} aria-labelledby="community-title">
     <div className={styles.ribbon}>
-      <svg ref={svg} className={styles.ribbonSvg} viewBox={`0 0 ${arc.width} ${arc.height}`} style={geometry ? { height: arc.height } : undefined} preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-radius={arc.radius} data-center-x={arc.centerX} data-center-y={arc.centerY}>
+      <svg ref={svg} className={styles.ribbonSvg} viewBox={`0 0 ${arc.width} ${arc.height}`} style={geometry ? { height: arc.height } : undefined} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs><path id={`${id}-arc`} data-community-arc d={arc.d} /></defs>
         <use href={`#${id}-arc`} stroke="var(--brand-orange)" strokeWidth={arc.stroke} fill="none" />
         <text ref={text} x="0" y="-200" fontSize={arc.font} fontWeight="800" letterSpacing="-.03em" style={{ fontKerning: "none" }} xmlSpace="preserve" visibility="hidden">{COMMUNITY_CYCLE}</text>
@@ -141,8 +140,8 @@ export default function Community() {
             {COMMUNITY_UNDERLINES.has(word) && <svg className={styles.underline} viewBox="0 0 100 14" preserveAspectRatio="none"><path data-community-underline data-anchor={word} pathLength="1" d="M3 8Q28 3 49 7T97 6" /></svg>}
           </span>{" "}</Fragment>)}</span>
         </p>
-        <a className={`btn btn--cta ${styles.cta}`} data-community-cta href="#get-it" onClick={() => setPartnerMode(true)}>Partner With Kora.X<Arrow /></a>
       </div>
     </div>
+    <JoinList />
   </section>;
 }

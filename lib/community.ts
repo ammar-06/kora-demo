@@ -4,10 +4,11 @@ export const COMMUNITY_NOTES: Record<string, string> = { movement: "with intenti
 export const COMMUNITY_UNDERLINES = new Set(["community.", "clinics", "together."]);
 const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, n));
 export function circularRibbon(width: number) {
-  const overhang = Math.max(80, width * .16), half = width / 2 + overhang;
-  const rise = clamp(width * .115, 60, 220), stroke = clamp(width * .068, 64, 120);
-  const radius = (half * half + rise * rise) / (2 * rise), top = stroke * .65;
-  const edge = top + rise, height = rise + stroke * 1.25;
-  return { width, height, radius, centerX: width / 2, centerY: top + radius, rise, stroke, overhang, font: clamp(width * .048, 30, 92),
-    d: `M${-overhang} ${edge} A${radius} ${radius} 0 0 1 ${width + overhang} ${edge}` };
+  // A broad asymmetric arch: lower left entry, a shallow crest toward the
+  // right, then a higher exit. A stroked cubic keeps uniform ribbon thickness.
+  const overhang = Math.max(64, width * .12), stroke = clamp(width * .068, 64, 120);
+  const rise = clamp(width * .12, 56, 220), top = stroke * .62;
+  const height = rise + stroke * 1.18;
+  return { width, height, rise, stroke, overhang, font: clamp(width * .048, 30, 92),
+    d: `M${-overhang} ${top + rise} C${width * .27} ${top + rise * .08} ${width * .62} ${top - rise * .16} ${width + overhang} ${top + rise * .14}` };
 }

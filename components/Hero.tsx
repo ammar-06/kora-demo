@@ -5,7 +5,7 @@ import assets from "@/lib/assets.json";
 import { LIFE_STAGES, STAGE_BY_SLUG, type StageSlug } from "@/lib/content";
 import { setChosenStage, useChosenStage } from "@/lib/store";
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion, isLiteNetwork, isFastNetwork } from "@/lib/motion";
-import { Arrow } from "@/components/Icons";
+import MagneticCTA from "./MagneticCTA";
 
 const T = assets.towel as { count: number; m: number[]; d: number[] };
 const ASPECT = T.d[0] / T.d[1];
@@ -193,10 +193,9 @@ export default function Hero() {
               Movement starts here
             </h1>
             <p className="hero__sub">Spine, core and breath</p>
-            <a className="btn btn--cta hero__cta" href="#get-it">
+            <MagneticCTA className="hero__cta" href="#get-it">
               Join the interest list
-              <Arrow />
-            </a>
+            </MagneticCTA>
 
             <div className="chooser" role="group" aria-labelledby="chooser-label">
               <p id="chooser-label" className="chooser__label">

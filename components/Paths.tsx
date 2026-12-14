@@ -25,7 +25,7 @@ const STOPS: Record<Slug, { lines: string[]; caption: string; art: string }> = {
 type Point = { x: number; y: number };
 
 function journeyCurve(points: Point[], width: number, height: number, introBottom: number, desktop: boolean, checkpoint?: (index: number, prefix: string) => void) {
-  let last: Point = { x: width + 32, y: 20 };
+  let last: Point = { x: width - Math.max(24, width * .045), y: 24 };
   let control: Point | undefined;
   const pair = (p: Point) => `${p.x.toFixed(2)} ${p.y.toFixed(2)}`;
   let d = `M${pair(last)}`;
@@ -46,7 +46,7 @@ function journeyCurve(points: Point[], width: number, height: number, introBotto
     cubic({ x: width * .83, y: b * .93 }, { x: width * 1.01, y: b * .78 }, { x: width * .94, y: b * .40 });
     cubic({ x: width * .87, y: b * .08 }, { x: width * .77, y: b * .46 }, { x: width * .76, y: b - 6 });
   } else {
-    const cx = width * .90, cy = 100, r = width * .09, k = r * .55228475;
+    const cx = width * .88, cy = 100, r = width * .085, k = r * .55228475;
     cubic({ x: width * .95, y: 20 }, { x: cx - r, y: cy - r }, { x: cx - r, y: cy });
     cubic({ x: cx - r, y: cy + k }, { x: cx - k, y: cy + r }, { x: cx, y: cy + r });
     cubic({ x: cx + k, y: cy + r }, { x: cx + r, y: cy + k }, { x: cx + r, y: cy });
@@ -83,7 +83,8 @@ function journeyCurve(points: Point[], width: number, height: number, introBotto
     cubic({ x: a.x + lean, y: a.y + reach }, { x: b.x + lean, y: b.y - reach }, b);
     checkpoint?.(i, d);
   }
-  cubic({ x: last.x, y: last.y + 180 }, { x: width * .72, y: height - 80 }, { x: width + 32, y: height + 24 });
+  const endY = height - Math.max(48, Math.min(96, (height - last.y) * .2));
+  cubic({ x: last.x, y: last.y + 180 }, { x: width * .72, y: endY }, { x: width * .28, y: endY });
   return d;
 }
 

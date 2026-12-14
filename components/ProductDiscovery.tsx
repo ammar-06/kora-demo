@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/motion";
-import PaintLink from "./PaintLink";
+import MagneticCTA from "./MagneticCTA";
 import styles from "./ProductDiscovery.module.css";
 
 export default function ProductDiscovery() {
@@ -22,7 +22,7 @@ export default function ProductDiscovery() {
       <span className={`${styles.sticker} ${styles.second}`} data-entrance>Coming soon.</span>
     </div>
     <p className={styles.text}>Discover the idea behind Kora.X and be among the first to hear when it becomes available.</p>
-    <PaintLink href="#get-it" tone="dark" className={styles.cta}>Get early access<span className={styles.arrow} aria-hidden="true">↗</span></PaintLink>
+    <MagneticCTA href="#get-it" className={styles.cta}>Get early access</MagneticCTA>
     <p className={styles.note}>Prototype. Not yet for sale. Preview interest form; signups are not yet sent.</p>
   </section>;
 }
