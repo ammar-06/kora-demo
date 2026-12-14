@@ -1,17 +1,7 @@
-.section.section { display: block; position: relative; z-index: 4; min-height: 0; padding: 0; margin-top: -32px; background: var(--white); color: var(--text-primary); overflow: clip; border-radius: clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0; }
-.section.section::before, .section.section::after { display: none; }
-.surface { position: relative; padding: 36px clamp(16px,2vw,32px) 64px; min-height: calc(100svh - var(--hdr)); border-radius: clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0; background: var(--white); }
-.title { margin: 0 0 26px; font-family: var(--head); font-size: clamp(40px,5.8vw,100px); font-weight: 800; line-height: .94; letter-spacing: -.065em; text-transform: uppercase; overflow: clip; }
-.title > span { display: block; padding-block: .04em; }
-.title > span:first-child { text-align: right; color: var(--brand-orange); }
-.title > span:last-child { text-align: left; }
-.support { display: grid; grid-template-columns: 1fr 2.2fr; gap: 40px; margin-bottom: 28px; }
-.support > p:last-child { max-width: 680px; color: var(--text-muted); font-size: 17px; line-height: 1.5; }
-.eyebrow { padding-top: 4px; font-size: 12px; font-weight: 650; text-transform: uppercase; color: var(--brand-orange-text); letter-spacing: .05em; }
-.cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
-.card { min-width: 0; }
-.media { position: relative; aspect-ratio: 16/9; overflow: hidden; border-radius: 14px; background: var(--studio); }
-.media video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.section.section.section { padding-bottom: 64px; }
+.title span:last-child { white-space: normal; }
+.media { position: relative; }
+.media video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--studio); }
 .controls { position: absolute; inset: auto 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; opacity: 0; pointer-events: none; transition: opacity .18s ease; }
 .media:hover .controls, .media:focus-within .controls, .media[data-playing=true] .controls { opacity: 1; pointer-events: auto; }
 .play, .expand { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 10px 18px; background: #111; color: #fff; border-radius: 999px; font-size: 13px; font-weight: 600; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
@@ -20,10 +10,6 @@
 .progress { appearance: none; display: block; position: absolute; bottom: 0; left: 0; width: 100%; height: 4px; border: 0; background: transparent; color: var(--brand-orange); pointer-events: none; }
 .progress::-webkit-progress-bar { background: transparent; } .progress::-webkit-progress-value { background: var(--brand-orange); } .progress::-moz-progress-bar { background: var(--brand-orange); }
 .status { position: absolute; top: 8px; left: 8px; right: 8px; width: fit-content; padding: 6px 10px; border-radius: 6px; background: #111; color: #fff; font-size: 12px; line-height: 1.4; pointer-events: none; }
-.card figcaption { padding-top: 14px; }
-.card h3 { margin: 4px 0 6px; font-size: clamp(19px,1.8vw,28px); font-weight: 750; line-height: 1.15; letter-spacing: -.035em; }
-.card figcaption > p:last-child { font-size: 15px; line-height: 1.4; color: var(--text-muted); }
-.step { color: var(--brand-orange-text); font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; }
 .dialog.dialog { width: min(1000px,calc(100vw - 24px)); background: #111; color: white; }
 .dialogContent > video { display: block; width: 100%; max-height: 65svh; background: #070707; }
 .dialogInfo { display: grid; gap: 12px; padding: 24px; }
@@ -32,9 +18,4 @@
 .dialogActions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 6px; }
 .close { min-height: 44px; padding: 10px 15px; border: 1px solid #595959; border-radius: 999px; }
 @media (hover: none), (pointer: coarse) { .controls { opacity: 1; pointer-events: auto; } }
-@media (min-width: 700px) and (max-width: 999px) { .support { gap: 24px; } .card h3 { min-height: 2.3em; } }
-@media (max-width: 699px) { .surface { padding: 32px 24px 40px; } .title { font-size: clamp(30px,7.9vw,52px); line-height: .98; margin-bottom: 24px; } .support { grid-template-columns: 1fr; gap: 12px; margin-bottom: 24px; } .support > p:last-child { font-size: 15px; } .cards { grid-template-columns: 1fr; gap: 32px; } .card h3 { font-size: 24px; } .card figcaption > p:last-child { font-size: 14px; } .play { padding-inline: 14px; } }
-@media (prefers-reduced-motion: reduce) { .section [data-method-line], .section [data-method-support], .cards, .card { transform: none !important; opacity: 1 !important; clip-path: none !important; } .controls { transition: none; } }
-
-/* Same native sticky containment and measured end as Foundations. */
-@media (min-width: 1000px) and (min-height: 800px) and (prefers-reduced-motion: no-preference) { .section.section { min-height: calc(100svh + 200px); } .surface { position: sticky; top: var(--hdr); } }
+@media (prefers-reduced-motion: reduce) { .section [data-method-line], .section [data-method-support], .section [data-method-card] { transform: none !important; opacity: 1 !important; clip-path: none !important; } .controls { transition: none; } }

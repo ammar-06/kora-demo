@@ -10,7 +10,7 @@ import Community from "@/components/Community";
 import FooterFit from "@/components/FooterFit";
 
 // Approved sequence: hero, product introduction, foundations, audience journey,
-// retained movement demonstration, Breath, Method and unified Community form.
+// Breath, exercise demonstration, Method and unified Community form.
 export default function Home() {
   return (
     <>
@@ -19,8 +19,8 @@ export default function Home() {
       <Tool />
       <ProductDiscovery />
       <Paths />
-      <Stage />
       <Breath />
+      <Stage />
       <Method />
       <Community />
       <FooterFit />

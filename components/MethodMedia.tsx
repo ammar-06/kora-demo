@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import assets from "@/lib/assets.json";
 import { METHOD_STEPS } from "@/lib/content";
 import styles from "./Method.module.css";
+import foundation from "./Tool.module.css";
 
 type Step = (typeof METHOD_STEPS)[number];
 let currentPreview: { video: HTMLVideoElement; stop: () => void } | null = null;
@@ -16,7 +16,6 @@ export default function MethodMedia({ step, index, onExpand }: { step: Step; ind
   const desired = useRef(false), generation = useRef(0);
   const [phase, setPhase] = useState<"idle" | "loading" | "playing" | "error">("idle");
   const touch = useSyncExternalStore(subscribeTouch, () => matchMedia(touchQuery).matches, () => false);
-  const poster = assets.img[step.img];
   const stop = useCallback(() => {
     desired.current = false; generation.current++; video.current?.pause(); setPhase("idle");
     if (currentPreview?.video === video.current) currentPreview = null;
@@ -44,9 +43,9 @@ export default function MethodMedia({ step, index, onExpand }: { step: Step; ind
     return () => { wanted.current = false; epoch.current++; v.pause(); if (currentPreview?.video === v) currentPreview = null; observer.disconnect(); document.removeEventListener("visibilitychange", visibility); };
   }, [stop]);
   const updateProgress = () => { const v = video.current!; if (progress.current) progress.current.value = Number.isFinite(v.duration) && v.duration > 0 ? v.currentTime / v.duration : 0; };
-  return <figure className={styles.card} data-method-card>
-    <div ref={media} className={styles.media} data-method-media data-playing={phase === "playing"} onPointerLeave={e => { if (e.pointerType !== "touch" && !touch) stop(); }}>
-      <video ref={video} poster={`/img/${step.img}-${poster.w.at(-1)}.webp`} preload="none" muted playsInline aria-label={`${step.title}: ${step.text}`}
+  return <figure className={foundation.panel} data-method-card>
+    <div ref={media} className={`${foundation.media} ${styles.media}`} data-method-media data-playing={phase === "playing"} onPointerLeave={e => { if (e.pointerType !== "touch" && !touch) stop(); }}>
+      <video ref={video} poster={`/seq/${step.poster}/poster.webp`} preload="none" muted playsInline aria-label={`${step.title}: ${step.text}`}
         onTimeUpdate={updateProgress} onDurationChange={updateProgress} onEnded={stop}
         onWaiting={() => { if (desired.current) setPhase("loading"); }}
         onPlaying={() => { if (!desired.current) video.current?.pause(); else setPhase("playing"); }}
@@ -66,6 +65,6 @@ export default function MethodMedia({ step, index, onExpand }: { step: Step; ind
       <progress ref={progress} className={styles.progress} value="0" max="1" aria-label={`${step.title} playback progress`} />
       {(phase === "loading" || phase === "error") && <span className={styles.status} role="status">{phase === "loading" ? "Loading video…" : "Preview unavailable. Try Play again or expand the video."}</span>}
     </div>
-    <figcaption><p className={styles.step}>Step {index + 1}</p><h3>{step.title}</h3><p>{step.text}</p></figcaption>
+    <figcaption><span className="sr-only">Step {index + 1}. </span><h3>{step.title}</h3><p>{step.text}</p></figcaption>
   </figure>;
 }

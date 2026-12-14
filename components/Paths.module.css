@@ -15,7 +15,7 @@
 .section.section::after { display: none; }
 .canvas { position: relative; width: 100%; max-width: 1920px; margin: auto; }
 .route { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-.route path { stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
+.route > path { stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
 .pale { stroke: var(--path-peach); }
 .active { stroke: var(--path-orange); }
 .mobileRoute { display: none; }
@@ -49,7 +49,7 @@
 @media (max-width: 1023px) {
   .desktopRoute { display: none; }
   .mobileRoute { display: block; }
-  .route path { stroke-width: 10; }
+  .route > path { stroke-width: 10; }
   .intro { min-height: min(30svh, 300px); padding-inline: 36px; }
   .title { font-size: clamp(38px, 6.5vw, 60px); max-width: 72%; }
   .stops { display: flex; flex-direction: column; gap: clamp(48px, 9svh, 92px); padding: 48px 48px 0; }

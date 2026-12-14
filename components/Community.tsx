@@ -79,7 +79,7 @@ export default function Community() {
     };
     const observer = new ResizeObserver(placeNotes); observer.observe(paragraph); document.fonts.ready.then(placeNotes);
     const media = gsap.matchMedia();
-    media.add({ normal: "(prefers-reduced-motion: no-preference)", sticky: "(min-width: 1100px) and (min-height: 800px)" }, context => {
+    media.add({ normal: "(prefers-reduced-motion: no-preference)" }, context => {
       if (!context.conditions!.normal) return;
       const inks = Array.from(section.querySelectorAll<HTMLElement>("[data-community-word]"));
       const colors = getComputedStyle(section);
@@ -88,10 +88,9 @@ export default function Community() {
       const notes = section.querySelectorAll("[data-note-entrance]"), arrows = section.querySelectorAll("[data-note-arrow], [data-community-underline]");
       gsap.set(notes, { opacity: 0, y: 10 }); gsap.set(arrows, { strokeDasharray: 1, strokeDashoffset: 1 });
       gsap.set(section.querySelector("[data-community-form]"), { opacity: 0, y: 16 });
-      const reading = section.querySelector<HTMLElement>("[data-community-reading]")!;
       const state = { p: 0 };
       const timeline = gsap.timeline({ scrollTrigger: {
-        id: "community-reading", trigger: reading, start: "top 78%", end: context.conditions!.sticky ? "bottom bottom" : "bottom 30%", scrub: .15, invalidateOnRefresh: true,
+        id: "community-reading", trigger: paragraph, start: "top 78%", end: "bottom 65%", scrub: .15, invalidateOnRefresh: true,
         onRefresh: self => { section.dataset.scrollStart = String(self.start); section.dataset.scrollEnd = String(self.end); },
       } });
       timeline.to(state, { p: 1, duration: 1, ease: "none", onUpdate: () => {
@@ -140,8 +139,8 @@ export default function Community() {
             {COMMUNITY_UNDERLINES.has(word) && <svg className={styles.underline} viewBox="0 0 100 14" preserveAspectRatio="none"><path data-community-underline data-anchor={word} pathLength="1" d="M3 8Q28 3 49 7T97 6" /></svg>}
           </span>{" "}</Fragment>)}</span>
         </p>
+        <JoinList />
       </div>
     </div>
-    <JoinList />
   </section>;
 }

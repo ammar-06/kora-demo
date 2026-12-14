@@ -25,7 +25,7 @@ const STOPS: Record<Slug, { lines: string[]; caption: string; art: string }> = {
 type Point = { x: number; y: number };
 
 function journeyCurve(points: Point[], width: number, height: number, introBottom: number, desktop: boolean, checkpoint?: (index: number, prefix: string) => void) {
-  let last: Point = { x: width - Math.max(24, width * .045), y: 24 };
+  let last: Point = { x: width - Math.max(26, width * .02), y: 26 };
   let control: Point | undefined;
   const pair = (p: Point) => `${p.x.toFixed(2)} ${p.y.toFixed(2)}`;
   let d = `M${pair(last)}`;
@@ -84,7 +84,7 @@ function journeyCurve(points: Point[], width: number, height: number, introBotto
     checkpoint?.(i, d);
   }
   const endY = height - Math.max(48, Math.min(96, (height - last.y) * .2));
-  cubic({ x: last.x, y: last.y + 180 }, { x: width * .72, y: endY }, { x: width * .28, y: endY });
+  cubic({ x: last.x, y: last.y + 180 }, { x: width * .48, y: endY }, { x: Math.max(26, width * .02), y: endY });
   return d;
 }
 
@@ -142,7 +142,7 @@ export default function Paths() {
       let raf = 0, disposed = false;
       const stops = Array.from(canvas.querySelectorAll<HTMLElement>("[data-stop]"));
       const svg = canvas.querySelector<SVGSVGElement>(desktop ? "[data-route=desktop]" : "[data-route=mobile]")!;
-      const paths = Array.from(svg.querySelectorAll<SVGPathElement>("path")), active = paths[1];
+      const paths = Array.from(svg.querySelectorAll<SVGPathElement>(":scope > path")), active = paths[1];
       const build = () => {
         timeline?.scrollTrigger?.getTween()?.kill();
         timeline?.revert();
@@ -172,10 +172,15 @@ export default function Paths() {
         // anchor even when a later curve loops close to the same coordinates.
         const positions = prefixes.map((prefix) => { active.setAttribute("d", prefix); return active.getTotalLength() / length; });
         active.setAttribute("d", d);
+        for (const side of ["start", "end"]) {
+          const point = active.getPointAtLength(side === "start" ? 0 : length);
+          svg.querySelector(`[data-journey-marker="${side}"]`)?.setAttribute("transform", `translate(${point.x} ${point.y})`);
+        }
         const finish = 1;
         stops.forEach((stop, i) => { stop.dataset.pathAt = positions[i].toFixed(4); });
         // Visible static content is the default, including with JS disabled.
         if (reduced) {
+          gsap.set(svg.querySelectorAll("[data-journey-marker]"), { clearProps: "opacity" });
           gsap.set(stops.flatMap((stop) => Array.from(stop.querySelectorAll("[data-art],h3,[data-caption]"))), { clearProps: "opacity,transform" });
           gsap.set(active, { strokeDasharray: length, strokeDashoffset: length * (1 - finish) });
           return;
@@ -191,6 +196,7 @@ export default function Paths() {
           onRefresh: (self) => { section.dataset.scrollStart = String(self.start); section.dataset.scrollEnd = String(self.end); },
         } });
         timeline.fromTo(active, { strokeDasharray: length, strokeDashoffset: length }, { strokeDashoffset: length * (1 - finish), duration: 1, ease: "none" }, 0);
+        timeline.fromTo(svg.querySelector('[data-journey-marker="end"]'), { opacity: 0 }, { opacity: 1, duration: .03, ease: "none" }, .97);
         stops.forEach((stop, i) => {
           const at = positions[i];
           timeline!.fromTo(stop.querySelector("[data-art]"), { opacity: 0, y: 10, rotation: -4, scale: .94 }, { opacity: 1, y: 0, rotation: 0, scale: 1, duration: .03, ease: "power1.out" }, at);
@@ -238,9 +244,11 @@ export default function Paths() {
       <div ref={canvasRef} className={styles.canvas}>
         <svg className={`${styles.route} ${styles.desktopRoute}`} viewBox="0 0 1440 4000" preserveAspectRatio="none" fill="none" aria-hidden="true" data-route="desktop">
           <path className={styles.pale} d={DESKTOP_PATH} /><path className={styles.active} d={DESKTOP_PATH} />
+          <JourneyMarker side="start" x={1411} y={26} /><JourneyMarker side="end" x={29} y={3904} />
         </svg>
         <svg className={`${styles.route} ${styles.mobileRoute}`} viewBox="0 0 390 3300" preserveAspectRatio="none" fill="none" aria-hidden="true" data-route="mobile">
           <path className={styles.pale} d={MOBILE_PATH} /><path className={styles.active} d={MOBILE_PATH} />
+          <JourneyMarker side="start" x={364} y={26} /><JourneyMarker side="end" x={26} y={3204} />
         </svg>
         <header className={styles.intro} data-intro>
           <h2 id="paths-title" className={styles.title}>Who is<br /><span>Kora.X</span> for?</h2>
@@ -271,4 +279,12 @@ export default function Paths() {
       </div>
     </section>
   );
+}
+
+function JourneyMarker({ side, x, y }: { side: string; x: number; y: number }) {
+  return <g data-journey-marker={side} transform={`translate(${x} ${y})`}>
+    <ellipse cx="-3" cy="19" rx="18" ry="3" fill="#111" />
+    <path d="M-4-21C-21-23-23 13-9 20L0 22C-12 13-12-14 0-20Z" fill="white" stroke="#111" strokeWidth="2" />
+    <path d="M2-21C-13-22-17 12-5 21C9 30 23-9 10-19Q7-23 2-21Z" fill="var(--path-orange)" stroke="#111" strokeWidth="2" strokeLinejoin="round" />
+  </g>;
 }
