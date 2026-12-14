@@ -23,6 +23,25 @@ export default function Method() {
     media.add({ normal: "(prefers-reduced-motion: no-preference)", roomy: "(min-width: 1000px) and (min-height: 800px)" }, context => {
       if (!context.conditions!.normal) return;
       const lines = section.querySelectorAll("[data-method-line]"), support = section.querySelectorAll("[data-method-support]"), cards = section.querySelectorAll("[data-method-card]");
+      const previous = document.querySelector<HTMLElement>("#see-it .stage__pin");
+      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdr")) || 76;
+      let saved: { position: string; top: string; left: string; width: string; backgroundColor: string; transform: string } | null = null;
+      // Foundations' overlay hold, adapted to the exercise's full-viewport
+      // GSAP pin: clear its completed pin translation while it is held.
+      const hold = (active: boolean) => {
+        if (!previous) return;
+        if (active && previous.offsetHeight <= innerHeight + 2) {
+          if (!saved) saved = { position: previous.style.position, top: previous.style.top, left: previous.style.left, width: previous.style.width, backgroundColor: previous.style.backgroundColor, transform: previous.style.transform };
+          const r = previous.getBoundingClientRect();
+          Object.assign(previous.style, { position: "fixed", top: "0px", left: `${r.left}px`, width: `${r.width}px`, backgroundColor: "var(--white)", transform: "none" });
+        } else if (saved) {
+          Object.assign(previous.style, saved); saved = null;
+          // Return ownership to the existing exercise pin, including reverse entry.
+          ScrollTrigger.getAll().find(trigger => trigger.pin === previous)?.refresh();
+        }
+      };
+      const overlay = ScrollTrigger.create({ id: "method-overlay", trigger: section, start: "top bottom", end: `top top+=${header}`, onToggle: self => hold(self.isActive), onRefresh: self => hold(self.isActive) });
+      hold(overlay.isActive);
       const t = gsap.timeline({ scrollTrigger: { id: "method-composition", trigger: section, start: "top bottom", end: context.conditions!.roomy ? "bottom bottom" : "top top+=80", scrub: .2, invalidateOnRefresh: true,
         onRefresh: self => { section.dataset.scrollStart = String(self.start); section.dataset.scrollEnd = String(self.end); }, onUpdate: self => { section.dataset.progress = self.progress.toFixed(4); } } });
       gsap.set(support, { y: 38, opacity: 0 });
@@ -35,7 +54,7 @@ export default function Method() {
         t.to(cards, { y: 0, opacity: 1, duration: .24, ease: "power1.out" }, .6);
       } else section.querySelectorAll("[data-method-card]").forEach(card => mobile.push(gsap.fromTo(card, { y: 64, opacity: 0 }, { y: 0, opacity: 1, ease: "power1.out", scrollTrigger: { trigger: card, start: "top 94%", end: "top 65%", scrub: .2 } })));
       t.to({}, { duration: .06 }, .94); t.scrollTrigger?.refresh(); t.progress(t.scrollTrigger?.progress || 0);
-      return () => { t.scrollTrigger?.getTween()?.kill(); t.revert(); mobile.forEach(m => { m.scrollTrigger?.getTween()?.kill(); m.revert(); }); };
+      return () => { t.scrollTrigger?.getTween()?.kill(); t.revert(); mobile.forEach(m => { m.scrollTrigger?.getTween()?.kill(); m.revert(); }); overlay.kill(); hold(false); };
     });
     return () => media.revert();
   }, { scope: ref });

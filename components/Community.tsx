@@ -87,7 +87,6 @@ export default function Community() {
       gsap.set(inks, { color: muted });
       const notes = section.querySelectorAll("[data-note-entrance]"), arrows = section.querySelectorAll("[data-note-arrow], [data-community-underline]");
       gsap.set(notes, { opacity: 0, y: 10 }); gsap.set(arrows, { strokeDasharray: 1, strokeDashoffset: 1 });
-      gsap.set(section.querySelector("[data-community-form]"), { opacity: 0, y: 16 });
       const state = { p: 0 };
       const timeline = gsap.timeline({ scrollTrigger: {
         id: "community-reading", trigger: paragraph, start: "top 78%", end: "bottom 65%", scrub: .15, invalidateOnRefresh: true,
@@ -105,7 +104,6 @@ export default function Community() {
         const underline = ink.parentElement!.querySelector("[data-community-underline]");
         if (underline) timeline.to(underline, { strokeDashoffset: 0, duration: .06, ease: "none" }, done);
       });
-      timeline.to(section.querySelector("[data-community-form]"), { opacity: 1, y: 0, duration: .05, ease: "power1.out" }, .95);
       timeline.scrollTrigger?.refresh(); timeline.progress(timeline.scrollTrigger?.progress || 0);
       return () => { timeline.scrollTrigger?.getTween()?.kill(); timeline.revert(); };
     });
