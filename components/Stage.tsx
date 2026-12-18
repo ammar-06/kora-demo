@@ -16,7 +16,7 @@ const OUTRO = 0.05; // share that holds the last frame before the next section
 const MOVE = 0.88; // share of each chapter spent moving; the rest holds the final pose
 const SCREENS = 0.9 + N * 1.15; // scroll length of the pinned section, in screens
 const XFADE = 520; // ms: a quick timed cross-fade between movements, never left half done
-const WORD = "#c6ced4";
+const WORD = "#fb6013";
 // Footage cut off at the feet: the feet fade softly into the studio floor instead of ending in a hard line.
 const FEET = new Set(["reach"]);
 
@@ -174,12 +174,12 @@ export default function Stage() {
         fs = Math.min(fs, H * (mobile ? 0.3 : 0.44));
         ctx.font = `800 ${fs}px ${fontFamily}`;
         if ("letterSpacing" in c2) c2.letterSpacing = `${-0.045 * fs}px`;
-        ctx.fillStyle = WORD;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         const x = W / 2 + (0.5 - t) * W * 0.05 + shift * W * 0.06;
         const b = box(frames[0].aspect);
         const y = b.y + b.h * (mobile ? 0.36 : 0.44);
+        ctx.fillStyle = WORD;
         ctx.fillText(text, x, y);
         ctx.restore();
       };
