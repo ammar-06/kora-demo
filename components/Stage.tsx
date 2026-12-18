@@ -174,12 +174,15 @@ export default function Stage() {
         fs = Math.min(fs, H * (mobile ? 0.3 : 0.44));
         ctx.font = `800 ${fs}px ${fontFamily}`;
         if ("letterSpacing" in c2) c2.letterSpacing = `${-0.045 * fs}px`;
-        ctx.fillStyle = WORD;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         const x = W / 2 + (0.5 - t) * W * 0.05 + shift * W * 0.06;
         const b = box(frames[0].aspect);
         const y = b.y + b.h * (mobile ? 0.36 : 0.44);
+        const wordFill = ctx.createLinearGradient(0, y - fs * 0.5, 0, y + fs * 0.5);
+        wordFill.addColorStop(0, "#fb6013");
+        wordFill.addColorStop(1, "#070707");
+        ctx.fillStyle = wordFill;
         ctx.fillText(text, x, y);
         ctx.restore();
       };
